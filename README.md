@@ -1,228 +1,609 @@
+
 # ya da — Automated Security Testing in CI/CD
 
 ## 1. Project Overview
 
-This project focuses on implementing **Automated Security Testing in a CI/CD Pipeline** using a web-based e-commerce application called **ya da**.
+**ya da** is an e-commerce web application used as a testing environment for the Software Test Engineering project **Automated Security Testing in CI/CD** (*CI/CD Sürecinde Otomatik Güvenlik Testleri*).
 
-The main objective is not only to develop an e-commerce website, but to design and integrate automated security tests that help identify vulnerabilities during software development.
+The main focus of this project is to design, implement, and automate security tests rather than only developing an e-commerce website.
 
-The application will serve as a controlled testing environment where security issues can be introduced, detected, fixed, and retested.
+The application provides realistic shopping scenarios where selected security vulnerabilities can be tested in a controlled environment.
 
-GitHub Actions will be used to execute security tests automatically whenever changes are pushed to the repository.
+Automated tests and security scanning tools will be integrated into GitHub Actions. When developers push changes or open pull requests, the configured tests will run automatically and report their results.
 
-**Course:** Software Test Engineering
+**Course:** Software Test Engineering  
+**Application:** ya da — E-Commerce Website  
+**Project Type:** Automated Security Testing / CI/CD / DevSecOps  
+**Status:** Planning and Development
+
+---
 
 ## 2. Project Objectives
 
-The main objectives are:
+The objectives of this project are to:
 
-- Develop or adapt a functional e-commerce web application.
-- Identify possible security vulnerabilities.
-- Design and implement automated security test cases.
-- Integrate security testing tools into a CI/CD pipeline.
-- Automatically execute security tests after code changes.
-- Report detected security issues.
-- Fix vulnerabilities and verify the effectiveness of the fixes.
-- Evaluate and compare testing results.
+1. Develop or adapt a functional e-commerce web application.
+2. Identify security risks related to common e-commerce operations.
+3. Design security test cases with clear inputs and expected results.
+4. Implement automated security tests.
+5. Integrate security testing tools into a CI/CD pipeline.
+6. Automatically execute tests after code changes.
+7. Report security findings and failed test cases.
+8. Fix selected vulnerabilities and verify the fixes.
+9. Evaluate test results, execution time, and detection effectiveness.
 
-## 3. E-Commerce Application Features
+---
 
-The planned application will include:
+## 3. E-Commerce Application
 
-### User Authentication
-- User registration.
-- Login and logout.
-- User account management.
+### 3.1 Application Description
 
-### Product Management
-- Display products and prices.
-- Search and filter products.
-- View product details.
-- Manage products through an admin interface.
+The **ya da** application is a fashion and lifestyle e-commerce website.
 
-### Shopping Cart
-- Add products to the cart.
-- Update quantities.
-- Remove products.
-- Calculate the total price.
+It will allow customers to browse products, manage shopping carts, apply discount coupons, and place simulated orders.
 
-### Checkout and Orders
-- Apply discount coupons.
-- Enter shipping information.
-- Place simulated orders without real payments.
-- View order history.
+The application will also include user accounts and basic administrative functionality.
 
-## 4. Security Testing Scenarios
+Real payment processing is outside the project scope. Checkout operations will be simulated.
 
-The following security scenarios are planned:
+### 3.2 Planned Application Features
 
-| Test ID | Security Scenario | Testing Approach |
-|---|---|---|
-| SEC-001 | Price Manipulation | Automated API Test |
-| SEC-002 | SQL Injection | Static Analysis and Security Tests |
-| SEC-003 | Broken Access Control | Automated API Test |
-| SEC-004 | Coupon Abuse | Automated API Test |
-| SEC-005 | Hardcoded Secrets | Secret Scanning |
-| SEC-006 | Vulnerable Dependencies | Dependency Scanning |
+| Feature | Description |
+|---|---|
+| User Registration | Create a customer account |
+| Login / Logout | Authenticate users |
+| Product Catalog | Browse available products |
+| Product Details | View descriptions, images, and prices |
+| Product Search | Search for products |
+| Shopping Cart | Add, remove, and update items |
+| Price Calculation | Calculate totals using server-side product data |
+| Discount Coupons | Apply and validate discount codes |
+| Checkout | Create simulated orders |
+| Order History | View the user's previous orders |
+| Admin Panel | Manage products and prices |
+
+These features are planned and may be adjusted according to the final application implementation.
+
+---
+
+## 4. Project Scope
+
+The project consists of three main components.
+
+### 4.1 E-Commerce Application
+
+The application is the **System Under Test (SUT)**.
+
+Its purpose is to provide realistic functionality for security testing.
+
+### 4.2 Automated Security Tests
+
+Security tests will be designed and implemented to verify selected security requirements.
+
+Two main testing approaches will be used:
+
+**Behavioral Security Testing**
+
+Automated tests will send requests to the application and verify its responses.
+
+Examples include:
+- Price manipulation
+- Unauthorized order access
+- Coupon usage restrictions
+
+**Static Security Analysis**
+
+Security scanning tools will analyze source code or dependencies without requiring the complete application to run.
+
+Examples include:
+- Unsafe SQL query patterns
+- Hardcoded secrets
+- Known dependency vulnerabilities
+
+### 4.3 CI/CD Automation
+
+GitHub Actions will execute the configured tests and scanning tools automatically.
+
+GitHub Actions is responsible for test execution and reporting. The test scripts and security scanning tools are responsible for checking the application.
+
+---
+
+## 5. Security Testing Scenarios
+
+The following security test cases are planned.
+
+| Test ID | Security Scenario | Test Type | Proposed Tool |
+|---|---|---|---|
+| SEC-001 | Price Manipulation | Behavioral / API | pytest |
+| SEC-002 | SQL Injection | Static Analysis | Semgrep |
+| SEC-003 | Broken Access Control | Behavioral / API | pytest |
+| SEC-004 | Coupon Abuse | Behavioral / API | pytest |
+| SEC-005 | Hardcoded Secrets | Secret Scanning | Gitleaks |
+| SEC-006 | Vulnerable Dependencies | Dependency Scanning | pip-audit |
+| SEC-007 | Cross-Site Scripting (XSS) | Static Analysis / Security Test | Semgrep / pytest |
+
+The final set of tests will depend on the implemented application features and selected scanning rules.
 
 ### SEC-001: Price Manipulation
 
-**Objective:** Verify that product prices cannot be manipulated by users.
+**Objective:** Verify that customers cannot modify product prices during checkout.
 
-**Test Scenario:**
-1. Select a product priced at $100.
-2. Send a modified checkout request containing a price of $1.
-3. Verify that the server calculates the correct price using trusted product data.
+**Preconditions:**
+- A test product exists.
+- Its server-side price is $100.
+- The checkout endpoint is available.
 
-**Expected Result:** The final price remains $100.
+**Test Steps:**
+
+1. Select the product.
+2. Prepare a checkout request.
+3. Include a manipulated price of $1.
+4. Send the request to the application.
+5. Check the final price calculated by the server.
+
+**Expected Result:**
+
+The server must use the trusted product price of $100 rather than accepting the manipulated client-side price.
+
+**Failure Condition:**
+
+The application accepts the manipulated price and creates an order with an incorrect total.
+
+**Testing Tool:** pytest
 
 ### SEC-002: SQL Injection
 
-**Objective:** Identify unsafe SQL queries that use untrusted input.
+**Objective:** Identify unsafe SQL query construction involving untrusted input.
 
-**Testing Approach:** Use Semgrep to analyze the source code and appropriate security tests to check vulnerable database operations.
+**Test Steps:**
 
-**Expected Result:** Unsafe query patterns are detected, and corrected queries use parameterized statements.
+1. Identify database operations that process user input.
+2. Configure appropriate Semgrep rules.
+3. Scan the application source code.
+4. Review reported unsafe query patterns.
+5. Replace unsafe queries with parameterized queries where necessary.
+6. Run the scan again.
+
+**Expected Result:**
+
+The selected unsafe query patterns are detected in the vulnerable test version and no longer reported after correction.
+
+**Testing Tool:** Semgrep
+
+**Note:** Static analysis cannot guarantee detection of every SQL injection vulnerability.
 
 ### SEC-003: Broken Access Control
 
-**Objective:** Verify that users cannot access another user's orders.
+**Objective:** Verify that users cannot access orders belonging to other users.
 
-**Test Scenario:**
-1. Create two test user accounts.
-2. Log in as User A.
-3. Attempt to access an order belonging to User B.
+**Preconditions:**
+- Two test accounts exist: User A and User B.
+- User B owns a test order.
 
-**Expected Result:** Access is denied.
+**Test Steps:**
+
+1. Log in as User A.
+2. Send a request for User B's order.
+3. Examine the response.
+
+**Expected Result:**
+
+Access is denied, typically with HTTP 403 or an appropriate non-disclosing response.
+
+**Failure Condition:**
+
+User A receives User B's private order information.
+
+**Testing Tool:** pytest
 
 ### SEC-004: Coupon Abuse
 
-**Objective:** Verify that discount coupons follow their defined usage rules.
+**Objective:** Verify that discount coupons follow their defined restrictions.
 
-**Test Scenario:**
-1. Create a coupon with a limited number of uses.
-2. Apply the coupon up to its allowed limit.
-3. Attempt to apply it again.
+**Test Steps:**
 
-**Expected Result:** The application rejects usage beyond the allowed limit.
+1. Create a coupon with a limited usage count.
+2. Apply the coupon up to the allowed limit.
+3. Attempt to use it again.
+4. Check the application's response and order total.
+
+**Expected Result:**
+
+The application rejects coupon usage beyond the configured limit.
+
+**Failure Condition:**
+
+The application allows unauthorized additional discounts.
+
+**Testing Tool:** pytest
 
 ### SEC-005: Hardcoded Secrets
 
-**Objective:** Detect credentials or secrets accidentally stored in source code.
+**Objective:** Detect sensitive credentials accidentally stored in source code.
 
-**Testing Approach:** Use a secret-scanning tool such as Gitleaks.
+**Test Steps:**
 
-**Expected Result:** Test secrets matching the configured detection rules are reported.
+1. Prepare a controlled test file containing a fake credential matching a configured scanning rule.
+2. Run the secret scanner.
+3. Review the findings.
+4. Remove the test credential.
+5. Run the scanner again.
+
+**Expected Result:**
+
+The fake credential is reported in the test version and the finding disappears after removal.
+
+**Testing Tool:** Gitleaks
+
+**Important:** Real passwords, tokens, and credentials must never be introduced for testing.
 
 ### SEC-006: Vulnerable Dependencies
 
-**Objective:** Identify known vulnerabilities in third-party dependencies.
+**Objective:** Identify known vulnerabilities in third-party Python packages.
 
-**Testing Approach:** Use pip-audit to scan Python dependencies.
+**Test Steps:**
 
-**Expected Result:** Known vulnerabilities are reported when affected dependency versions are present.
+1. Prepare the dependency list.
+2. Run the dependency scanner.
+3. Review the reported vulnerabilities.
+4. Update affected packages where compatible fixes exist.
+5. Run the scan again.
 
-## 5. Tools and Technologies
+**Expected Result:**
 
-| Technology | Purpose |
+Known vulnerabilities affecting the selected dependency versions are reported.
+
+**Testing Tool:** pip-audit
+
+### SEC-007: Cross-Site Scripting (XSS)
+
+**Objective:** Check whether untrusted input can be rendered unsafely in application pages.
+
+**Test Steps:**
+
+1. Identify relevant user-input fields.
+2. Configure applicable static analysis rules.
+3. Add controlled tests for output handling where appropriate.
+4. Execute the tests.
+5. Correct unsafe output handling.
+6. Repeat the tests.
+
+**Expected Result:**
+
+Untrusted input is safely handled and does not execute as unintended browser code.
+
+**Testing Tools:** Semgrep and pytest
+
+---
+
+## 6. Tools and Technologies
+
+| Tool / Technology | Purpose |
 |---|---|
-| Python | Application and test development |
+| Python | Backend and automated test development |
 | Flask | Web application framework |
-| SQLite | Database |
-| pytest | Automated security test execution |
+| SQLite | Application database |
+| HTML / CSS / JavaScript | Frontend development |
+| pytest | Automated behavioral and API tests |
 | Semgrep | Static application security testing |
 | Gitleaks | Secret scanning |
-| pip-audit | Dependency vulnerability scanning |
+| pip-audit | Python dependency vulnerability scanning |
 | GitHub Actions | CI/CD automation |
-| GitHub | Version control and repository management |
+| Git / GitHub | Version control and repository hosting |
 
-## 6. CI/CD Security Testing Workflow
+The final technology stack may be adjusted after implementation begins.
 
-The planned workflow is:
+---
 
-1. A developer modifies the application code.
-2. The developer pushes the changes to GitHub.
-3. GitHub Actions automatically starts the configured workflow.
-4. The workflow installs the required dependencies.
-5. Automated security tests and scanning tools are executed.
-6. Test results are collected.
-7. The workflow reports whether the configured checks passed or failed.
-8. Developers review the results and fix identified issues.
-9. The tests run again after the corrected code is pushed.
+## 7. How Automated Testing Works
 
-**Important:** GitHub Actions executes the tests and tools configured by the developers. It does not independently identify every security vulnerability.
+```text
+Developer changes application or test code
+                    |
+                    v
+           Push / Pull Request
+                    |
+                    v
+              GitHub Actions
+                    |
+          +---------+---------+
+          |                   |
+          v                   v
+    Behavioral tests    Security scanners
+       (pytest)        (e.g., Semgrep)
+          |                   |
+          +---------+---------+
+                    |
+                    v
+             Results and logs
+          PASS / FAIL / findings
+                    |
+                    v
+          Developer reviews results
+              and fixes issues
+                    |
+                    v
+          Next change -> rerun checks
+```
 
-## 7. Testing Methodology
+The workflow will be configured to run on selected `push` and `pull_request` events.
 
-The project will follow a controlled experimental approach.
+A failed test or scan can cause the corresponding GitHub Actions job to fail, depending on the configured exit conditions.
+
+A passing workflow means the configured checks passed. It does not guarantee that the entire application is secure.
+
+---
+
+## 8. CI/CD Pipeline Design
+
+The planned CI/CD security pipeline will contain the following stages.
+
+| Stage | Description | Expected Output |
+|---|---|---|
+| 1. Checkout | Retrieve repository source code | Source code available |
+| 2. Environment Setup | Install Python and dependencies | Test environment ready |
+| 3. Behavioral Testing | Execute pytest test cases | Test results |
+| 4. Static Analysis | Run Semgrep | Code security findings |
+| 5. Secret Scanning | Run Gitleaks if included | Secret scanning results |
+| 6. Dependency Scanning | Run pip-audit if included | Dependency findings |
+| 7. Reporting | Collect logs and results | CI/CD execution report |
+
+### Planned Workflow Trigger
+
+The workflow will run automatically when:
+
+- A developer pushes changes to selected branches.
+- A pull request is opened or updated against selected branches.
+
+Manual execution may also be enabled using `workflow_dispatch`.
+
+### Reporting
+
+Test results will be available through GitHub Actions.
+
+Depending on the final configuration, reports may include:
+
+- Passed and failed tests
+- Scanner findings
+- Execution logs
+- Test execution duration
+- Downloadable report artifacts
+
+---
+
+## 9. Experimental Methodology
+
+The project will use controlled experiments to evaluate automated security testing.
 
 ### Phase 1: Application Preparation
 
-Develop or adapt the e-commerce application and prepare the testing environment.
+Prepare the e-commerce application and implement the functions needed for testing.
 
-### Phase 2: Security Test Development
+### Phase 2: Security Test Design
 
-Define security test cases and implement automated test scripts.
+Define test cases with:
 
-### Phase 3: CI/CD Integration
+- Test ID
+- Security objective
+- Preconditions
+- Input data
+- Test steps
+- Expected result
+- Pass/fail criteria
 
-Configure GitHub Actions to execute the selected security tests automatically.
+### Phase 3: Automated Test Implementation
 
-### Phase 4: Vulnerability Testing
+Implement behavioral security tests using pytest.
 
-Introduce selected vulnerabilities into isolated test versions of the application and execute the security tests.
+Configure security scanners and select relevant scanning rules.
 
-### Phase 5: Vulnerability Fixing
+### Phase 4: Local Test Execution
 
-Correct the identified security issues and rerun the same tests.
+Execute tests locally to confirm that they run correctly and produce meaningful results.
 
-### Phase 6: Results Evaluation
+### Phase 5: CI/CD Integration
 
-Compare the results before and after fixing the vulnerabilities.
+Create a GitHub Actions workflow to execute the same tests automatically.
 
-## 8. Evaluation Criteria
+### Phase 6: Controlled Vulnerability Experiments
 
-The project will evaluate:
+Prepare isolated test versions containing selected security weaknesses.
 
-- Number of planned and executed security test cases.
-- Number and types of detected vulnerabilities.
-- Passed and failed test cases.
-- Detection effectiveness for the selected scenarios.
-- Security test execution time.
-- Results before and after vulnerability fixes.
-- Reliability of automated execution through GitHub Actions.
+Execute the automated tests and record the findings.
 
-A passed security scan does not guarantee that the entire application is secure. Results apply to the vulnerabilities and test conditions covered by the configured tools.
+### Phase 7: Vulnerability Correction
 
-## 9. Expected Results
+Fix the selected vulnerabilities and execute the same tests again.
 
-The expected outcome is an e-commerce application integrated with an automated security testing pipeline.
+### Phase 8: Evaluation
 
-The project aims to demonstrate how automated testing can identify selected security issues, provide feedback to developers, and verify fixes during software development.
+Compare the test results before and after the fixes.
 
-## 10. Development Roadmap
+All intentionally vulnerable examples will be used only in a controlled testing environment.
 
-- [ ] Prepare the e-commerce application.
-- [ ] Implement the essential application features.
+---
+
+## 10. Example Experiment: Price Manipulation
+
+The following example demonstrates the planned testing process.
+
+### Scenario
+
+A product has a trusted server-side price of $100.
+
+A modified checkout request attempts to submit a price of $1.
+
+### Expected Test Behavior
+
+| Version | Server Behavior | Expected Test Result |
+|---|---|---|
+| Vulnerable | Accepts client-provided price of $1 | FAIL |
+| Fixed | Calculates trusted price of $100 | PASS |
+
+### Experiment Steps
+
+1. Prepare the vulnerable application version.
+2. Run the automated price manipulation test.
+3. Confirm that the test detects the incorrect price.
+4. Record the failure.
+5. Fix the checkout price calculation.
+6. Run the same test again.
+7. Confirm that the fixed version passes.
+8. Compare the results.
+
+These are planned outcomes, not completed experimental results.
+
+---
+
+## 11. Evaluation Metrics
+
+The following metrics will be considered.
+
+| Metric | Description |
+|---|---|
+| Number of Test Cases | Total planned and implemented tests |
+| Test Pass Rate | Percentage of tests that pass |
+| Detected Vulnerabilities | Number of confirmed issues detected |
+| Vulnerability Types | Categories of security issues |
+| Detection Effectiveness | Ability to detect selected known test weaknesses |
+| Execution Time | Duration of automated test execution |
+| False Positives | Findings that do not represent actual vulnerabilities |
+| Before/After Results | Changes after applying security fixes |
+| Pipeline Reliability | Consistency of CI/CD test execution |
+
+### Planned Results Table
+
+| Test ID | Vulnerable Version | Fixed Version | Execution Time |
+|---|---|---|---|
+| SEC-001 | Not tested | Not tested | TBD |
+| SEC-002 | Not tested | Not tested | TBD |
+| SEC-003 | Not tested | Not tested | TBD |
+| SEC-004 | Not tested | Not tested | TBD |
+| SEC-005 | Not tested | Not tested | TBD |
+| SEC-006 | Not tested | Not tested | TBD |
+| SEC-007 | Not tested | Not tested | TBD |
+
+Actual measurements will be added after implementation.
+
+---
+
+## 12. Proposed Project Structure
+
+The following structure is an initial proposal and may change during development.
+
+```text
+ya-da-security-testing/
+|
+|-- app/
+|   |-- __init__.py
+|   |-- routes.py
+|   |-- models.py
+|   |-- templates/
+|   |-- static/
+|
+|-- tests/
+|   |-- test_price_manipulation.py
+|   |-- test_access_control.py
+|   |-- test_coupon_validation.py
+|   |-- test_xss.py
+|
+|-- .github/
+|   |-- workflows/
+|       |-- security.yml
+|
+|-- requirements.txt
+|-- README.md
+```
+
+The application directory contains the e-commerce implementation.
+
+The `tests` directory contains automated test scripts.
+
+The `.github/workflows/security.yml` file will define the CI/CD security testing process.
+
+---
+
+## 13. Development Roadmap
+
+### Stage 1: Application Development
+
+- [ ] Prepare the application repository.
+- [ ] Implement or adapt product catalog functionality.
+- [ ] Implement shopping cart and checkout.
+- [ ] Implement user authentication.
+- [ ] Implement coupons and order management.
+
+### Stage 2: Security Testing
+
 - [ ] Define security test cases.
-- [ ] Develop automated security tests using pytest.
+- [ ] Implement automated pytest tests.
 - [ ] Configure Semgrep.
-- [ ] Integrate tests into GitHub Actions.
-- [ ] Add secret and dependency scanning if feasible.
-- [ ] Execute controlled vulnerability experiments.
-- [ ] Fix detected vulnerabilities and rerun tests.
-- [ ] Analyze results and prepare the final report.
+- [ ] Verify test behavior locally.
 
-## 11. Project Status
+### Stage 3: CI/CD Integration
 
-**Status: Planning and Development**
+- [ ] Create the GitHub Actions workflow.
+- [ ] Configure automatic execution.
+- [ ] Verify successful and failed pipeline runs.
+- [ ] Add additional scanners if feasible.
 
-The security scenarios, tools, and implementation steps described above are planned components. Experimental results will be added after implementation and validation.
+### Stage 4: Experiments and Evaluation
 
-## 12. Academic Context
+- [ ] Prepare controlled vulnerable test versions.
+- [ ] Run automated security tests.
+- [ ] Record findings and execution times.
+- [ ] Fix selected vulnerabilities.
+- [ ] Repeat the tests.
+- [ ] Compare results and prepare the final report.
 
-This project is developed as part of the **Software Test Engineering** course.
+---
 
-**Project Topic:** CI/CD Sürecinde Otomatik Güvenlik Testleri
+## 14. Expected Outcomes
 
-**Application:** ya da — E-Commerce Web Application
+The project is expected to deliver:
+
+1. A functional e-commerce application used as a system under test.
+2. A documented collection of security test cases.
+3. Automated security test scripts.
+4. A GitHub Actions security testing pipeline.
+5. Security scanning reports and test execution logs.
+6. Controlled experiments involving vulnerable and fixed application versions.
+7. An evaluation of automated security testing results.
+
+The project will demonstrate how security testing can be integrated into a software development workflow to provide continuous feedback after code changes.
+
+---
+
+## 15. Project Limitations
+
+- The application is intended for educational and experimental purposes.
+- Real payment processing is outside the project scope.
+- Security testing will focus on selected vulnerabilities.
+- Static analysis cannot detect every type of security issue.
+- Automated tests can only verify the behaviors and conditions they cover.
+- A successful pipeline does not guarantee complete application security.
+- Experimental vulnerabilities will be limited to isolated, controlled test environments.
+
+---
+
+## 16. Project Status
+
+**Current Status: Planning and Development**
+
+The application features, test cases, tools, and workflow described in this README represent the current project plan.
+
+Completed features, confirmed test results, and experimental measurements will be documented as implementation progresses.
+
+---
+
+## 17. Academic Information
+
+**Course:** Software Test Engineering
+
+**Project Title:** Automated Security Testing in CI/CD
+
+**Turkish Title:** CI/CD Sürecinde Otomatik Güvenlik Testleri
+
+**Application Name:** ya da
+
+**Project Focus:** Automated Security Testing, CI/CD Integration, and Security Test Evaluation
