@@ -1,0 +1,27 @@
+# Original full-size product photos (~45 MB).
+# The website uses the optimised copies in assets/products/ instead.
+ya-da-products/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+
+# Scratch files
+tmp/
+
+# Local Python environment and generated files
+.venv/
+.env
+.pytest_cache/
+*.sqlite3
+*.sqlite3-*
+reports/
+tmp/
+output/
