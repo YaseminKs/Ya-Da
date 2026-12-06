@@ -12,6 +12,7 @@ desktop.ini
 # Python
 __pycache__/
 *.pyc
+<<<<<<< HEAD
 
 # Scratch files
 tmp/
@@ -25,3 +26,5 @@ tmp/
 reports/
 tmp/
 output/
+=======
+>>>>>>> origin/yasemin-development
