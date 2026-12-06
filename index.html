@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ya da — Curated Goods &amp; Apparel</title>
+  <meta name="description" content="ya da is a curated store of apparel and home objects presented in pairs: this, ya da that. Choose between two considered options instead of an endless catalog.">
+  <meta name="theme-color" content="#F8F5F0">
+  <link rel="icon" type="image/png" href="assets/brand/monogram.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="ya da home">
+        <img src="assets/brand/wordmark.png" alt="ya da" width="72" height="29">
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <a href="#curations" class="is-active" aria-current="page">Curations</a>
+        <a href="#sets">Apparel</a>
+        <a href="#categories">Living &amp; Objects</a>
+        <a href="#journal">The Duality Journal</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="Account">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.2c1.3-2 3.2-3 5.5-3s4.2 1 5.5 3"/></svg>
+        </button>
+        <button class="icon-btn cart-btn" aria-label="Shopping bag, 0 items" id="cartBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+          <span class="cart-count" id="cartCount">(0)</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#curations">Curations</a>
+      <a href="#sets">Apparel</a>
+      <a href="#categories">Living &amp; Objects</a>
+      <a href="#journal">The Duality Journal</a>
+      <a href="#about">About</a>
+    </div>
+  </header>
+
+  <div class="announcement" role="note">
+    <div class="container">
+      <span class="ann-accent">Edition 04 · Equinox</span>
+      <em class="ann-yada">ya da</em>
+      <span>Complimentary carbon-neutral delivery on every curated set</span>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="curations">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow-dot reveal">Curated duality — Autumn / Equinox</p>
+          <h1 class="display reveal">This, <em>ya da</em> that.<br>The art of choice.</h1>
+          <p class="body-lg hero-text reveal">Curated apparel, architectural homeware and tactile objects. We skip the endless catalog and offer deliberate pairs instead, each made with quiet, careful balance.</p>
+          <div class="hero-buttons reveal">
+            <a href="#sets" class="btn btn-primary">Explore the duality edit
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#about" class="btn btn-soft">Read the philosophy</a>
+          </div>
+          <dl class="stats reveal">
+            <div><dt>Archived duos</dt><dd>24</dd></div>
+            <div><dt>Traceable craft</dt><dd class="accent">100%</dd></div>
+            <div><dt>Singular standard</dt><dd>01</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-duo reveal">
+          <figure class="duo-card duo-a">
+            <div class="duo-media">
+              <span class="tag-pill">Option I — Structured</span>
+              <img src="assets/products/clothing/burgundy-wool-coat-elegance.webp" alt="Burgundy belted wool coat on a hanger in a warm studio" width="900" height="1200">
+            </div>
+            <figcaption>
+              <span class="duo-name">The Burgundy Belted Coat</span><span class="duo-price">$480</span>
+              <span class="duo-meta">Brushed wool, tonal buttons</span>
+            </figcaption>
+          </figure>
+
+          <span class="duo-badge" aria-hidden="true"><img src="assets/brand/monogram.png" alt=""></span>
+
+          <figure class="duo-card duo-b">
+            <div class="duo-media">
+              <span class="tag-pill">Option II — Organic</span>
+              <img src="assets/products/clothing/cream-cable-knit-sweater.webp" alt="Cream cable-knit wool sweater laid flat" width="1097" height="1200">
+            </div>
+            <figcaption>
+              <span class="duo-name">The Raw Cable Knit</span><span class="duo-price">$220</span>
+              <span class="duo-meta">Undyed wool, hand-finished</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPARATIVE SETS ============ -->
+    <section class="sets section-tint" id="sets" aria-labelledby="sets-title">
+      <div class="container">
+        <div class="sets-head">
+          <div>
+            <p class="eyebrow">Interactive comparison · <span id="setCounter">Set 01 of 02</span></p>
+            <h2 class="headline" id="sets-title">The Comparative Sets</h2>
+            <p class="body-md muted sets-text">Two different designs, each answering the same everyday need. Look at both, then choose the one that suits your space.</p>
+          </div>
+
+          <div class="duality-switch" role="tablist" aria-label="Choose a comparative set">
+            <button role="tab" class="switch-tab is-active" aria-selected="true" data-set="0">I. Outerwear &amp; Knit</button>
+            <em class="switch-yada" aria-hidden="true">ya da</em>
+            <button role="tab" class="switch-tab" aria-selected="false" data-set="1">II. Vessels &amp; Light</button>
+          </div>
+        </div>
+
+        <div class="compare-grid" id="compareGrid" aria-live="polite">
+          <!-- Cards are filled from js/main.js (SETS). This markup is the first set so the page works without JavaScript. -->
+          <article class="product-card" data-side="alpha">
+            <header class="pc-top"><span class="badge badge-alpha">Selection Alpha</span><span class="pc-price">$520 USD</span></header>
+            <div class="pc-media">
+              <img src="assets/products/clothing/camel-wool-coat.webp" alt="Camel belted wool coat" width="800" height="1200">
+              <span class="material-chip">100% recycled wool</span>
+            </div>
+            <h3 class="pc-title">The Structured Camel Coat</h3>
+            <p class="pc-desc">Clean architectural lines, a dropped shoulder and a self-tie belt. Made for brisk mornings and long walks.</p>
+            <dl class="pc-specs"><div><dt>Silhouette</dt><dd>Architectural belted cut</dd></div><div><dt>Provenance</dt><dd>Prato, Italy</dd></div></dl>
+            <div class="pc-actions">
+              <button class="btn btn-primary btn-block add-to-bag" data-name="The Structured Camel Coat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Acquire Alpha</button>
+              <button class="wish-btn" aria-label="Save The Structured Camel Coat" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5s-7-4.3-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.2c0 5-7 9.3-7 9.3Z"/></svg></button>
+            </div>
+          </article>
+
+          <article class="product-card" data-side="beta">
+            <header class="pc-top"><span class="badge badge-beta">Selection Beta</span><span class="pc-price">$265 USD</span></header>
+            <div class="pc-media">
+              <img src="assets/products/clothing/cream-knit-cardigan.webp" alt="Cream cable-knit cardigan with wooden buttons" width="1200" height="1200">
+              <span class="material-chip">Organic undyed wool</span>
+            </div>
+            <h3 class="pc-title">The Fluid Cable Cardigan</h3>
+            <p class="pc-desc">A soft, relaxed cardigan with deep cables and natural wooden buttons. Easy to layer, warm without weight.</p>
+            <dl class="pc-specs"><div><dt>Silhouette</dt><dd>Relaxed cocoon drape</dd></div><div><dt>Provenance</dt><dd>Bursa, Türkiye</dd></div></dl>
+            <div class="pc-actions">
+              <button class="btn btn-olive btn-block add-to-bag" data-name="The Fluid Cable Cardigan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Acquire Beta</button>
+              <button class="wish-btn" aria-label="Save The Fluid Cable Cardigan" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5s-7-4.3-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.2c0 5-7 9.3-7 9.3Z"/></svg></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PERMANENT CURATIONS ============ -->
+    <section class="curations" id="categories" aria-labelledby="cur-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Spatial taxonomy</p>
+            <h2 class="headline" id="cur-title">Permanent Curations</h2>
+          </div>
+          <a href="#categories" class="link-arrow">View complete archive <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+
+        <div class="cur-grid">
+          <a href="#categories" class="cur-tile cur-apparel reveal">
+            <img src="assets/products/clothing/chocolate-turtleneck-sweater.webp" alt="" loading="lazy" width="1200" height="1200">
+            <div class="cur-copy">
+              <span class="cur-index">01 / Curated wardrobe</span>
+              <h3>Apparel &amp; Silhouettes</h3>
+              <p>Heavy knits, washed silk and unstructured tailoring, designed for natural posture.</p>
+            </div>
+          </a>
+          <a href="#categories" class="cur-tile cur-living reveal">
+            <img src="assets/products/home/fluted-olive-branch-ceramic-mug.webp" alt="" loading="lazy" width="1097" height="1200">
+            <div class="cur-copy">
+              <span class="cur-index">02 / Habitats</span>
+              <h3>Living, Objects &amp; Ceramics</h3>
+              <p>Hand-glazed mugs, stoneware vases and quiet objects for the home.</p>
+            </div>
+          </a>
+          <a href="#categories" class="cur-tile cur-accents reveal">
+            <img src="assets/products/accessories/botanical-burgundy-silk-scarf-still-life.webp" alt="" loading="lazy" width="1097" height="1200">
+            <div class="cur-copy">
+              <span class="cur-index">03 / Adornment</span>
+              <h3>Tactile Accents &amp; Scarves</h3>
+              <p>Printed silk, brushed cashmere and leather pieces that finish an outfit.</p>
+            </div>
+          </a>
+          <a href="#categories" class="cur-tile cur-limited reveal">
+            <span class="limited-tag">Edition 004</span>
+            <svg class="limited-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 9a3 3 0 1 0 0 6c2.2 0 6.8-6 9-6a3 3 0 1 1 0 6c-2.2 0-6.8-6-9-6Z"/></svg>
+            <span class="limited-watermark" aria-hidden="true">ya da</span>
+            <div class="cur-copy">
+              <span class="cur-index">04 / Numbered releases</span>
+              <h3>Limited Archival Runs</h3>
+              <p>Small batches made with independent European and Anatolian workshops. Never reprinted once sold out.</p>
+              <span class="link-arrow light">Explore current 30 pieces <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MEANING OF YA DA ============ -->
+    <section class="meaning section-stone" id="about" aria-labelledby="meaning-title">
+      <div class="container meaning-inner">
+        <span class="mono-tile reveal"><img src="assets/brand/monogram.png" alt="" width="40" height="40"></span>
+        <p class="eyebrow eyebrow-center reveal" id="meaning-title">The meaning of ya da</p>
+        <blockquote class="meaning-quote reveal">“In Turkish, <em>‘ya da’</em> simply means <em>‘or’</em>. We believe true luxury is not endless abundance, but the clarity of choosing between two well-considered possibilities.”</blockquote>
+        <p class="body-md muted meaning-text reveal">Every object in our collection is paired with a counterpart. One feels grounded, the other light. One celebrates clean geometry, the other natural form. By curating in pairs, we replace the noise of the endless catalog with intentional choice.</p>
+
+        <div class="values">
+          <article class="value-card reveal">
+            <span class="value-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V9l6-4 6 4v11M10 20v-5h4v5"/></svg></span>
+            <h3>Curated Restraint</h3>
+            <p>We cap our store at exactly forty-eight pieces each season.</p>
+          </article>
+          <article class="value-card reveal">
+            <span class="value-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 2-6 5-10Z"/><path d="M12 13v5"/></svg></span>
+            <h3>Honest Materials</h3>
+            <p>Single-origin natural fibers, unglazed clays and plant-tanned leather. No plastic.</p>
+          </article>
+          <article class="value-card reveal">
+            <span class="value-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="1"/><path d="m4 7 8 6 8-6"/></svg></span>
+            <h3>The Duality Dispatch</h3>
+            <p>Every parcel ships with a short essay on the craft behind your pieces.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VOICES ============ -->
+    <section class="voices" id="journal" aria-labelledby="voices-title">
+      <div class="container">
+        <p class="eyebrow eyebrow-center">From our clients</p>
+        <h2 class="headline-sm center" id="voices-title">Considered Voices</h2>
+        <div class="voices-grid">
+          <figure class="voice reveal">
+            <blockquote>“Choosing between two pieces instead of scrolling through two hundred felt calm, almost like visiting a gallery.”</blockquote>
+            <figcaption><b>Elif K.</b> · Istanbul</figcaption>
+          </figure>
+          <figure class="voice reveal">
+            <blockquote>“I bought the coat and kept thinking about the cardigan. Somehow knowing the alternative made me love my choice more.”</blockquote>
+            <figcaption><b>Marta R.</b> · Lisbon</figcaption>
+          </figure>
+          <figure class="voice reveal">
+            <blockquote>“The vase arrived with a little essay about the potter. It’s the first online order I’ve kept the packaging for.”</blockquote>
+            <figcaption><b>Jonas W.</b> · Berlin</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOOKBOOK ============ -->
+    <section class="lookbook-wrap" aria-labelledby="look-title">
+      <div class="container">
+        <div class="lookbook reveal">
+          <div class="lookbook-copy">
+            <p class="eyebrow eyebrow-dot light">Autumn lookbook feature</p>
+            <h2 class="headline" id="look-title">The Slow Hours Lookbook</h2>
+            <p>Shot in warm afternoon light, twenty-four paired frames explore how natural materials change as the day slows down.</p>
+            <div class="lookbook-cta">
+              <a href="#journal" class="btn btn-primary">View the 24-frame editorial
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="1"/><path d="m3.5 15 5-4 4 3 3-2 5 4"/></svg>
+              </a>
+              <span class="small light-muted">Shot on 35mm film</span>
+            </div>
+          </div>
+          <div class="lookbook-media">
+            <img src="assets/products/home/elegant-gold-hourglass-still-life.webp" alt="Gold hourglass on a marble block beside a lit candle" loading="lazy" width="1097" height="1200">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/brand/wordmark.png" alt="ya da" width="72" height="29">
+          <p class="footer-tag">The art of deliberate choice.</p>
+          <p class="small muted">Rooted in the Turkish idea of curated pairs: either this or that. We reject excess in favor of considered living, tactile objects and timeless apparel.</p>
+        </div>
+        <nav aria-label="Curations">
+          <h3 class="footer-title">Curations</h3>
+          <a href="#sets">The Comparative Sets</a>
+          <a href="#categories">Tactile Wardrobe</a>
+          <a href="#categories">Ceramics &amp; Stone</a>
+          <a href="#journal">Editorial Lookbooks</a>
+          <a href="#about">Ethical Provenance</a>
+        </nav>
+        <nav aria-label="Customer care">
+          <h3 class="footer-title">Care &amp; Client</h3>
+          <a href="#">Client Concierge</a>
+          <a href="#">Shipping &amp; Returns</a>
+          <a href="#">Material Care</a>
+          <a href="#">Frequently Asked</a>
+          <a href="#">Private Showroom</a>
+        </nav>
+        <div>
+          <h3 class="footer-title">The Duality Dispatch</h3>
+          <p class="small muted">Fortnightly essays on material, paired perspectives and quiet studio releases.</p>
+          <form class="newsletter" id="newsletter" novalidate>
+            <label class="sr-only" for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="Your email address" autocomplete="email" required>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+          <p class="form-msg" id="formMsg" role="status"></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> ya da. Curated Goods &amp; Apparel. All rights reserved.</p>
+        <nav aria-label="Legal"><a href="#">Privacy policy</a><a href="#">Terms of curation</a><a href="#">Accessibility</a></nav>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
