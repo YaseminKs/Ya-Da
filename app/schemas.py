@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import BaseModel, EmailStr, Field
 
 
@@ -14,3 +16,12 @@ class UserLogin(BaseModel):
 class UserResponse(BaseModel):
     id: int
     email: EmailStr
+
+
+class LoginResponse(UserResponse):
+    access_token: str
+    token_type: Literal["bearer"] = "bearer"
+
+
+class LogoutResponse(BaseModel):
+    message: str
