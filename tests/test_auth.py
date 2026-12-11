@@ -65,6 +65,7 @@ def test_duplicate_email_case_insensitive(client):
 # Login Tests
 # ==========================================
 
+
 def test_correct_login(client):
     registration = client.post(
         "/auth/register", json=VALID_USER
@@ -76,8 +77,14 @@ def test_correct_login(client):
     )
 
     assert response.status_code == 200
-    assert response.json() == registration.json()
 
+    data = response.json()
+
+    assert data["id"] == registration.json()["id"]
+    assert data["email"] == registration.json()["email"]
+    assert isinstance(data["access_token"], str)
+    assert len(data["access_token"]) == 43
+    assert data["token_type"] == "bearer"
 
 def test_wrong_password_login(client):
     registration = client.post(
@@ -145,8 +152,30 @@ def test_password_is_hashed_in_database(client):
     finally:
         connection.close()
 
+def test_login_does_not_expose_password(client):
+    registration = client.post(
+        "/auth/register", json=VALID_USER
+    )
+    assert registration.status_code == 201
 
-def test_registration_does_not_expose_password(client):
+    response = client.post(
+        "/auth/login", json=VALID_USER
+    )
+
+    assert response.status_code == 200
+
+    assert set(response.json()) == {
+        "id",
+        "email",
+        "access_token",
+        "token_type"
+    }
+
+    assert "password" not in response.json()
+    assert "password_hash" not in response.json()
+    assert VALID_USER["password"] not in response.text
+    assert "$argon2id$" not in response.text
+
     response = client.post(
         "/auth/register", json=VALID_USER
     )
@@ -167,8 +196,19 @@ def test_login_does_not_expose_password(client):
     )
 
     assert response.status_code == 200
-    assert set(response.json()) == {"id", "email"}
+
+    assert set(response.json()) == {
+        "id",
+        "email",
+        "access_token",
+        "token_type"
+    }
+
+    assert "password" not in response.json()
+    assert "password_hash" not in response.json()
     assert VALID_USER["password"] not in response.text
+    assert "$argon2id$" not in response.text
+
 
 
 def test_sql_injection_login(client):
@@ -265,3 +305,16 @@ def test_sql_injection_email_rejected(client):
     )
 
     assert response.status_code == 422
+
+def test_registration_does_not_expose_password(client):
+    response = client.post(
+        "/auth/register", json=VALID_USER
+    )
+
+    assert response.status_code == 201
+    assert set(response.json()) == {"id", "email"}
+
+    assert "password" not in response.json()
+    assert "password_hash" not in response.json()
+    assert VALID_USER["password"] not in response.text
+    assert "$argon2id$" not in response.text
