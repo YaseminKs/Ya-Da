@@ -55,7 +55,7 @@ jobs:
         run: mkdir -p reports
 
       - name: Scan dependencies for vulnerabilities
-        run: python -m pip_audit -r requirements.txt --strict --format json --output reports/pip-audit.json
+        run: python -m pip_audit -r experiments/sca/requirements-vulnerable.txt --strict --format json --output reports/pip-audit.json
 
       - name: Upload SCA report
         if: always()
