@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # ya da — Curated Goods & Apparel
 
 *"Ya da"* means *"or"* in Turkish. **ya da** is a concept e-commerce website that shows products in curated pairs (*this, ya da that*), so shoppers choose between two well-considered options instead of scrolling an endless catalog.
@@ -12,92 +11,13 @@
 - Newsletter form with email validation
 - Responsive layout for desktop, tablet and mobile, with keyboard support and reduced-motion support
 
-## Software Test Engineering Project
-
-**Project title:** Integration and Performance Analysis of Automated
-Security Testing in CI/CD Pipelines: A Mini E-Commerce Application
-
-### Purpose
-
-Use Ya Da as a small application for automated security testing.
-Integrate tests and security scanners into GitHub Actions, demonstrate
-selected vulnerabilities and their fixes, and compare pipeline durations.
-
-### Planned Features
-
-- User registration
-- Login and logout
-- Product listing
-- Shopping cart
-- Simulated checkout
-- Order history
-
-### Planned Technologies
-
-- Python 3.13, FastAPI, and Uvicorn
-- HTML, CSS, and JavaScript
-- SQLite with Python's sqlite3 module
-- pwdlib with Argon2 for password hashing
-- pytest and HTTPX for automated tests
-- Semgrep for static security analysis
-- pip-audit for dependency vulnerability scanning
-- Git and GitHub for collaboration
-- GitHub Actions for CI/CD
-- Docker for packaging
-- Render for automated demo deployment
-
-### Current Status
-
-The static storefront is available. Backend functionality, database,
-automated tests, security scanning, and deployment are planned.
-
-### Pipeline Comparison
-
-- A: pytest
-- B: pytest + Semgrep
-- C: pytest + Semgrep + pip-audit
-
-Deployment will run only after the required checks pass on main.
-
 ## Built with
 
 - HTML5, CSS3 (custom properties, Grid, Flexbox) and vanilla JavaScript, with no frameworks or build step
 - Google Fonts: Newsreader and Manrope
 - Design system: [`DESIGN.md`](DESIGN.md) ("Curated Duality")
 
-## Project structure
-
-```
-ya-da/
-├── index.html              Main page
-├── css/styles.css          All styles (design tokens at the top)
-├── js/main.js              Interactions + comparative set data
-├── assets/
-│   ├── brand/              Logo files (transparent PNG)
-│   └── products/           Optimised product photos (WebP)
-├── DESIGN.md               Brand identity / design system
-├── mainpage.png            Original page mockup
-└── publish_to_github.py    Script that uploads the project to GitHub
-```
-
-## Run locally
-
-Open `index.html` in a browser, or start a small local server:
-
-```bash
-python -m http.server 8000
-```
-
-Then visit http://localhost:8000.
-
-## Upload to GitHub
-
-```bash
-python publish_to_github.py https://github.com/<user>/<repo>.git -m "Add main page"
-```
-=======
-
-# ya da — Automated Security Testing in CI/CD
+# Automated Security Testing in CI/CD
 
 ## 1. Project Overview
 
@@ -112,7 +32,7 @@ Automated tests and security scanning tools will be integrated into GitHub Actio
 **Course:** Software Test Engineering  
 **Application:** ya da — E-Commerce Website  
 **Project Type:** Automated Security Testing / CI/CD / DevSecOps  
-**Status:** Planning and Development
+**Status:** Implementation and local verification; SCA CI verification pending
 
 ---
 
@@ -160,7 +80,7 @@ Real payment processing is outside the project scope. Checkout operations will b
 | Order History | View the user's previous orders |
 | Admin Panel | Manage products and prices |
 
-These features are planned and may be adjusted according to the final application implementation.
+This table describes the intended scope. Registration and authentication/session components are implemented; remaining features are subject to implementation and verification.
 
 ---
 
@@ -208,7 +128,7 @@ GitHub Actions is responsible for test execution and reporting. The test scripts
 
 ## 5. Security Testing Scenarios
 
-The following security test cases are planned.
+The following security test cases define the project plan. SEC-006 has been verified locally; other scenarios below remain planned unless separately documented.
 
 | Test ID | Security Scenario | Test Type | Proposed Tool |
 |---|---|---|---|
@@ -378,8 +298,11 @@ Untrusted input is safely handled and does not execute as unintended browser cod
 
 | Tool / Technology | Purpose |
 |---|---|
-| Python | Backend and automated test development |
-| Flask | Web application framework |
+| Python (CI: 3.13) | Backend and automated test development |
+| FastAPI | Web application framework |
+| Uvicorn | ASGI server |
+| pwdlib / Argon2 | Password hashing |
+| HTTPX | API testing |
 | SQLite | Application database |
 | HTML / CSS / JavaScript | Frontend development |
 | pytest | Automated behavioral and API tests |
@@ -446,14 +369,19 @@ The planned CI/CD security pipeline will contain the following stages.
 | 6. Dependency Scanning | Run pip-audit if included | Dependency findings |
 | 7. Reporting | Collect logs and results | CI/CD execution report |
 
-### Planned Workflow Trigger
+### Workflow Triggers
 
-The workflow will run automatically when:
-
-- A developer pushes changes to selected branches.
-- A pull request is opened or updated against selected branches.
+The current workflow is configured for pushes to `main` and `yasemin-development` and pull requests targeting `main`. The new SCA job has not yet been verified on GitHub.
 
 Manual execution may also be enabled using `workflow_dispatch`.
+
+### Planned A/B/C Performance Comparison
+
+- A: pytest
+- B: pytest + Semgrep
+- C: pytest + Semgrep + pip-audit
+
+Docker packaging and Render demo deployment remain planned. Deployment is intended to run only after required checks pass on main. No performance comparison results are available yet.
 
 ### Reporting
 
@@ -578,46 +506,67 @@ The following metrics will be considered.
 | SEC-003 | Not tested | Not tested | TBD |
 | SEC-004 | Not tested | Not tested | TBD |
 | SEC-005 | Not tested | Not tested | TBD |
-| SEC-006 | Not tested | Not tested | TBD |
+| SEC-006 | 6 reported findings; exit 1 | 0 reported findings; exit 0 (2.33.0) | Not measured |
 | SEC-007 | Not tested | Not tested | TBD |
 
 Actual measurements will be added after implementation.
 
 ---
 
-## 12. Proposed Project Structure
-
-The following structure is an initial proposal and may change during development.
+## 12. Current Project Structure
 
 ```text
-ya-da-security-testing/
-|
-|-- app/
-|   |-- __init__.py
-|   |-- routes.py
-|   |-- models.py
-|   |-- templates/
-|   |-- static/
-|
-|-- tests/
-|   |-- test_price_manipulation.py
-|   |-- test_access_control.py
-|   |-- test_coupon_validation.py
-|   |-- test_xss.py
-|
-|-- .github/
-|   |-- workflows/
-|       |-- security.yml
-|
-|-- requirements.txt
-|-- README.md
+Ya-Da/
+├── .github/workflows/ci.yml
+├── app/
+│   ├── __init__.py
+│   ├── auth.py
+│   ├── db.py
+│   ├── main.py
+│   ├── schemas.py
+│   ├── security.py
+│   └── sessions.py
+├── tests/
+│   ├── conftest.py
+│   ├── test_auth.py
+│   ├── test_db.py
+│   ├── test_health.py
+│   ├── test_security.py
+│   └── test_sessions.py
+├── docs/
+│   ├── authentication-testing.md
+│   └── session-management-testing.md
+├── experiments/sca/             # SCA branch additions
+│   ├── requirements-vulnerable.txt
+│   ├── requirements-fixed.txt
+│   └── requirements-remediated.txt
+├── reports/                     # Generated, ignored by Git
+├── assets/
+├── css/styles.css
+├── js/main.js
+├── index.html
+├── DESIGN.md
+├── requirements.txt
+├── requirements-security.txt    # SCA branch addition
+└── README.md
 ```
 
-The application directory contains the e-commerce implementation.
+### Run locally
 
-The `tests` directory contains automated test scripts.
+Install application and test dependencies in an activated virtual environment:
 
-The `.github/workflows/security.yml` file will define the CI/CD security testing process.
+```bash
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --reload
+```
+
+API documentation is normally available at http://localhost:8000/docs.
+To preview the static storefront independently, open `index.html` or run `python -m http.server 8001` and visit http://localhost:8001.
+
+```bash
+python -m pip check
+python -m pytest -q
+```
 
 ---
 
@@ -625,23 +574,23 @@ The `.github/workflows/security.yml` file will define the CI/CD security testing
 
 ### Stage 1: Application Development
 
-- [ ] Prepare the application repository.
+- [x] Prepare the application repository.
 - [ ] Implement or adapt product catalog functionality.
 - [ ] Implement shopping cart and checkout.
-- [ ] Implement user authentication.
+- [x] Implement user authentication.
 - [ ] Implement coupons and order management.
 
 ### Stage 2: Security Testing
 
-- [ ] Define security test cases.
-- [ ] Implement automated pytest tests.
+- [x] Define security test cases.
+- [x] Implement automated pytest tests.
 - [ ] Configure Semgrep.
-- [ ] Verify test behavior locally.
+- [x] Verify test behavior locally.
 
 ### Stage 3: CI/CD Integration
 
-- [ ] Create the GitHub Actions workflow.
-- [ ] Configure automatic execution.
+- [x] Create the GitHub Actions workflow.
+- [x] Configure automatic execution.
 - [ ] Verify successful and failed pipeline runs.
 - [ ] Add additional scanners if feasible.
 
@@ -686,9 +635,9 @@ The project will demonstrate how security testing can be integrated into a softw
 
 ## 16. Project Status
 
-**Current Status: Planning and Development**
+**Current Status: Implementation and local verification**
 
-The application features, test cases, tools, and workflow described in this README represent the current project plan.
+The static storefront, authentication and session-management components, SQLite database, and automated tests are present. SCA configuration and controlled dependency experiments are complete locally on `sca-integration`. GitHub execution and artifact download remain pending. Other planned features and scanners are not claimed as completed.
 
 Completed features, confirmed test results, and experimental measurements will be documented as implementation progresses.
 
@@ -698,11 +647,66 @@ Completed features, confirmed test results, and experimental measurements will b
 
 **Course:** Software Test Engineering
 
-**Project Title:** Automated Security Testing in CI/CD
+**Project Title:** Integration and Performance Analysis of Automated Security Testing in CI/CD Pipelines: A Mini E-Commerce Application
 
 **Turkish Title:** CI/CD Sürecinde Otomatik Güvenlik Testleri
 
 **Application Name:** ya da
 
 **Project Focus:** Automated Security Testing, CI/CD Integration, and Security Test Evaluation
->>>>>>> origin/yasemin-development
+
+---
+
+## 18. Software Composition Analysis (SCA)
+
+### Installation and scope
+
+`pip-audit==2.10.1` is pinned in `requirements-security.txt`. The scanned `requirements.txt` includes application and test packages. Security tooling and experimental dependencies are maintained separately.
+
+```bash
+python -m pip install -r requirements-security.txt
+```
+
+Create the report directory (`New-Item -ItemType Directory -Force -Path reports` in PowerShell or `mkdir -p reports` on Linux), then run:
+
+```bash
+python -m pip_audit -r requirements.txt --strict --format json --output reports/pip-audit.json
+```
+
+### CI and report access
+
+The separate `sca` job uses Python 3.13 and preserves the existing `tests` job. The scan runs on the configured workflow events. The upload step uses `if: always()` and `if-no-files-found: error` to attempt to preserve available JSON reports without suppressing scan failures.
+
+After a GitHub run, open Actions, select the workflow run, and download `pip-audit-report` from Artifacts. It contains `pip-audit.json`. Actual CI execution and artifact download are pending verification.
+
+### Failure conditions
+
+- Exit code 0: no known vulnerabilities detected in the completed scan.
+- Exit code 1 with vulnerability findings: security check failed.
+- Dependency resolution, collection or network errors: tool failures, not clean security results. Review logs separately from vulnerability findings. Strict mode prevents silently skipping collection failures. A report may be unavailable if the tool fails before writing it.
+
+The workflow does not use `continue-on-error`, `|| true`, or automatic `--fix`. Dependency changes must be made through reviewable commits.
+
+### SEC-006: Controlled dependency verification
+
+The following local experiments used separate requirement files under `experiments/sca/`, not the application's dependency list. For each file, run the same strict audit command, replacing the input and output paths with the corresponding experiment file and report name.
+
+| Input file | requests version | Reported findings | Exit code | Report file (under reports/) |
+|---|---|---:|---:|---|
+| requirements-vulnerable.txt | 2.31.0 | 6 | 1 | pip-audit-vulnerable.json |
+| requirements-fixed.txt | 2.32.4 | 2 | 1 | pip-audit-fixed.json |
+| requirements-remediated.txt | 2.33.0 | 0 | 0 | pip-audit-remediated.json |
+
+CVE-2024-35195 (PYSEC-2026-1873) was detected in 2.31.0 and absent in 2.32.4. The latter still returned two records with the same advisory ID, PYSEC-2026-2275 (CVE-2026-25645), so these are reported findings rather than necessarily distinct vulnerabilities. Version 2.33.0 returned no known vulnerabilities. The vulnerable example correctly failed; the selected remediation was verified; the final scan passed.
+
+### Confirmed local results (December 2026)
+
+| Check | Result |
+|---|---|
+| pip-audit version | 2.10.1 |
+| Strict application dependency scan | 31 dependencies, 0 findings, exit 0 |
+| JSON report | Generated and parsed successfully |
+| pip check | No broken requirements found |
+| pytest | 53 passed, 0 failed, 1 Starlette deprecation warning, 5.98 s |
+
+Local evidence includes the initial scan, strict JSON scan, vulnerable scan, partial remediation and full remediation screenshots. CI evidence and artifact download are pending. Tool-error behavior has not been experimentally tested. A clean audit does not guarantee complete security; findings depend on the advisory data available at scan time.
