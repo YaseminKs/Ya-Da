@@ -12,19 +12,27 @@ desktop.ini
 # Python
 __pycache__/
 *.pyc
-<<<<<<< HEAD
 
-# Scratch files
-tmp/
-
-# Local Python environment and generated files
+# Virtual environment
 .venv/
+
+# Environment variables
 .env
+
+# Pytest cache
 .pytest_cache/
+
+# Local database
+/data/
 *.sqlite3
 *.sqlite3-*
+
+# Generated files
 reports/
 tmp/
 output/
-=======
->>>>>>> origin/yasemin-development
+# Test coverage generated files
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml

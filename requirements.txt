@@ -21,3 +21,14 @@ starlette==1.10.0
 typing-inspection==0.4.5
 typing_extensions==4.16.0
 uvicorn==0.55.0
+# Password hashing dependencies
+pwdlib[argon2]==0.4.2
+argon2-cffi==25.1.0
+argon2-cffi-bindings==26.2.0
+cffi==2.1.1
+pycparser==3.12
+dnspython==2.9.2
+email-validator==2.4.0
+coverage==7.18.0
+dnspython==2.9.2
+pytest-cov==7.1.0
