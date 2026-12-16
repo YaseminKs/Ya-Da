@@ -1,3 +1,4 @@
+
 name: CI - Python tests
 
 on:
@@ -33,3 +34,33 @@ jobs:
 
       - name: Run tests
         run: python -m pytest -q
+
+  sca:
+    name: SCA - Dependency Security Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install security dependencies
+        run: python -m pip install -r requirements-security.txt
+
+      - name: Create reports directory
+        run: mkdir -p reports
+
+      - name: Scan dependencies for vulnerabilities
+        run: python -m pip_audit -r requirements.txt --strict --format json --output reports/pip-audit.json
+
+      - name: Upload SCA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pip-audit-report
+          path: reports/pip-audit.json
+          if-no-files-found: error
