@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — ya da</title>
+  <meta name="description" content="Sign in to your ya da account or create a new one.">
+  <meta name="theme-color" content="#FCF9F4">
+  <link rel="icon" type="image/png" href="assets/brand/monogram.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="ya da home">
+        <img src="assets/brand/wordmark.png" alt="ya da" width="72" height="29">
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html#curations">Curations</a>
+        <a href="index.html#sets">Apparel</a>
+        <a href="index.html#categories">Living &amp; Objects</a>
+        <a href="index.html#journal">The Duality Journal</a>
+        <a href="index.html#about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="Shopping bag">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        </button>
+        <a class="icon-btn is-active" href="login.html" aria-label="Account" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 19.5v-1c0-2.6 3.1-4 7-4s7 1.4 7 4v1Z"/></svg>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="index.html#curations">Curations</a>
+      <a href="index.html#sets">Apparel</a>
+      <a href="index.html#categories">Living &amp; Objects</a>
+      <a href="index.html#journal">The Duality Journal</a>
+      <a href="index.html#about">About</a>
+      <a href="login.html" aria-current="page">Account</a>
+    </div>
+  </header>
+
+  <main id="main" class="auth">
+    <div class="container auth-grid">
+      <!-- ============ EDITORIAL PANEL ============ -->
+      <figure class="auth-visual">
+        <img src="assets/products/home/ivory-blossom-vase-still-life.webp" alt="Ivory vase with blossom branches beside a lit candle in warm window light" width="1097" height="1200">
+        <span class="auth-badge">Curated duality · Member access</span>
+        <figcaption>
+          <blockquote>“Enter your private curation. Return to deliberate choice.”</blockquote>
+          <p>Edition IV — Autumn / Winter</p>
+        </figcaption>
+      </figure>
+
+      <section class="auth-card" aria-labelledby="authTitle">
+        <!-- ============ SIGN IN / REGISTER ============
+             js/auth.js switches the texts for #register. This markup is the sign-in version. -->
+        <div id="guestView">
+          <p class="eyebrow" id="authEyebrow">Member sign in</p>
+          <h1 class="auth-title" id="authTitle" tabindex="-1"><span id="authTitleText">Welcome back to</span> <em>ya da.</em></h1>
+          <p class="auth-lede" id="authLede">Access your saved comparative sets, archival orders, and private showroom invitations.</p>
+
+          <!-- method="post" keeps the password out of the URL if JavaScript does not load -->
+          <form id="authForm" class="auth-form" method="post" action="/auth/login" novalidate>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" placeholder="claire@atelier-example.com" autocomplete="email" aria-describedby="emailError" required>
+              <p class="field-error" id="emailError"></p>
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label for="password">Password</label>
+                <button type="button" class="text-link" id="forgotBtn" data-signin-only>Forgot password?</button>
+              </div>
+              <div class="password-box">
+                <input type="password" id="password" name="password" placeholder="••••••••••••" autocomplete="current-password" maxlength="128" aria-describedby="passwordHint passwordError" required>
+                <button type="button" class="peek" id="peekBtn" aria-label="Show password" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/><path class="peek-slash" d="M4 20 20 4"/></svg>
+                </button>
+              </div>
+              <p class="field-hint" id="passwordHint" hidden>Use 8 to 128 characters.</p>
+              <p class="field-error" id="passwordError"></p>
+            </div>
+
+            <label class="check" data-signin-only>
+              <input type="checkbox" id="remember" name="remember">
+              <span>Remember me for 30 days</span>
+            </label>
+
+            <p class="auth-msg" id="authMsg" role="alert"></p>
+            <button type="submit" class="btn btn-primary" id="submitBtn">Sign in to your account</button>
+          </form>
+
+          <div data-signin-only>
+            <p class="auth-divider"><span>Or continue with</span></p>
+            <button type="button" class="btn btn-ghost" id="magicBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1"/><path d="m4 7 8 6 8-6"/></svg>Sign in with magic link
+            </button>
+          </div>
+
+          <p class="auth-switch">
+            <span id="switchText">New to ya da?</span>
+            <a href="#register" id="switchLink"><span id="switchLabel">Create an account</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </p>
+        </div>
+
+        <!-- ============ SIGNED IN ============ -->
+        <div id="memberView" hidden>
+          <p class="eyebrow">Your account</p>
+          <h2 class="auth-title" id="memberTitle" tabindex="-1">You’re signed in to <em>ya da.</em></h2>
+          <p class="auth-lede">Signed in as <b id="memberEmail"></b></p>
+          <div class="member-actions">
+            <a href="index.html" class="btn btn-primary">Continue to the store</a>
+            <button type="button" class="btn btn-ghost" id="logoutBtn">Sign out</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="auth-footer">
+    <div class="container">
+      <div class="auth-footer-brand">
+        <img src="assets/brand/wordmark.png" alt="ya da" width="64" height="26">
+        <p>© <span id="year">2026</span> ya da — Curated Duality. All rights reserved.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="index.html#sets">Curations</a>
+        <a href="index.html#journal">The Duality Journal</a>
+        <a href="#">Shipping &amp; Returns</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

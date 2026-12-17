@@ -38,8 +38,14 @@ app.mount(
 
 
 @app.get("/")
+@app.get("/index.html", include_in_schema=False)
 def home():
     return FileResponse(BASE_DIR / "index.html")
+
+
+@app.get("/login.html")
+def login_page():
+    return FileResponse(BASE_DIR / "login.html")
 
 
 @app.get("/health")
