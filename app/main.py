@@ -1,10 +1,13 @@
 import os
-from fastapi import Request
-from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
 from contextlib import asynccontextmanager
+from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 from app.db import init_db
 from app.auth import router as auth_router
@@ -22,6 +25,21 @@ app = FastAPI(
 )
 
 app.include_router(auth_router)
+
+app.mount(
+    "/css", StaticFiles(directory=BASE_DIR / "css"), name="css"
+)
+app.mount(
+    "/js", StaticFiles(directory=BASE_DIR / "js"), name="js"
+)
+app.mount(
+    "/assets", StaticFiles(directory=BASE_DIR / "assets"), name="assets"
+)
+
+
+@app.get("/")
+def home():
+    return FileResponse(BASE_DIR / "index.html")
 
 
 @app.get("/health")
