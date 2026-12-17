@@ -302,9 +302,13 @@ h1, h2, h3, p, dl, dd, figure, blockquote { margin: 0; }
   .main-nav { gap: 1.4rem; }
 }
 
-@media (max-width: 960px) {
+/* six menu links need this much room to stay on one line */
+@media (max-width: 1023px) {
   .main-nav { display: none; }
   .menu-toggle { display: inline-block; }
+}
+
+@media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; }
   .cur-apparel, .cur-living, .cur-accents, .cur-limited { grid-column: span 12; }
   .values, .voices-grid { grid-template-columns: 1fr; max-width: 34rem; }
@@ -338,7 +342,7 @@ h1, h2, h3, p, dl, dd, figure, blockquote { margin: 0; }
   .lookbook { grid-template-columns: 1fr; }
   .lookbook-media { min-height: 260px; order: -1; }
   .lookbook-media::before { background: linear-gradient(0deg, var(--charcoal) 0%, rgba(49, 48, 45, 0) 50%); }
-  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

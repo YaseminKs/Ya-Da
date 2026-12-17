@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All products — ya da</title>
+  <meta name="description" content="Every ya da product in one place: clothing, accessories and pieces for the home.">
+  <meta name="theme-color" content="#F8F5F0">
+  <link rel="icon" type="image/png" href="assets/brand/monogram.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/products.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="ya da home">
+        <img src="assets/brand/wordmark.png" alt="ya da" width="72" height="29">
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html#curations">Curations</a>
+        <a href="products.html" class="is-active" aria-current="page">All Products</a>
+        <a href="index.html#sets">Apparel</a>
+        <a href="index.html#categories">Living &amp; Objects</a>
+        <a href="index.html#journal">The Duality Journal</a>
+        <a href="index.html#about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        </button>
+        <a class="icon-btn" href="login.html" aria-label="Account">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.2c1.3-2 3.2-3 5.5-3s4.2 1 5.5 3"/></svg>
+        </a>
+        <button class="icon-btn cart-btn" aria-label="Shopping bag, 0 items" id="cartBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+          <span class="cart-count" id="cartCount">(0)</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="index.html#curations">Curations</a>
+      <a href="products.html" aria-current="page">All Products</a>
+      <a href="index.html#sets">Apparel</a>
+      <a href="index.html#categories">Living &amp; Objects</a>
+      <a href="index.html#journal">The Duality Journal</a>
+      <a href="index.html#about">About</a>
+      <a href="login.html">Account</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ PRODUCT LIST ============ -->
+    <section class="shop" aria-labelledby="shop-title">
+      <div class="container">
+        <h1 class="display" id="shop-title">All Products</h1>
+        <p class="body-lg shop-intro">The full ya da collection in one place: clothing, accessories and pieces for the home.</p>
+
+        <div class="shop-toolbar">
+          <nav class="filter-chips" aria-label="Product categories">
+            <a class="filter-chip is-active" href="#all" data-category="all" aria-current="true">All</a>
+            <a class="filter-chip" href="#clothing" data-category="clothing">Clothing<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></a>
+            <a class="filter-chip" href="#accessories" data-category="accessories">Accessories<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></a>
+            <a class="filter-chip" href="#home" data-category="home">Home<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></a>
+          </nav>
+          <p class="shop-count" id="shopCount" role="status"></p>
+          <label class="shop-sort">Sort by
+            <select id="sortSelect" autocomplete="off">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Cards are filled from js/products.js (PRODUCTS). -->
+        <ul class="shop-grid" id="shopGrid"></ul>
+        <noscript><p class="body-md">Please turn on JavaScript to see the product list.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/brand/wordmark.png" alt="ya da" width="72" height="29">
+          <p class="footer-tag">The art of deliberate choice.</p>
+          <p class="small muted">Rooted in the Turkish idea of curated pairs: either this or that. We reject excess in favor of considered living, tactile objects and timeless apparel.</p>
+        </div>
+        <nav aria-label="Curations">
+          <h3 class="footer-title">Curations</h3>
+          <a href="index.html#sets">The Comparative Sets</a>
+          <a href="index.html#categories">Tactile Wardrobe</a>
+          <a href="index.html#categories">Ceramics &amp; Stone</a>
+          <a href="index.html#journal">Editorial Lookbooks</a>
+          <a href="index.html#about">Ethical Provenance</a>
+        </nav>
+        <nav aria-label="Customer care">
+          <h3 class="footer-title">Care &amp; Client</h3>
+          <a href="#">Client Concierge</a>
+          <a href="#">Shipping &amp; Returns</a>
+          <a href="#">Material Care</a>
+          <a href="#">Frequently Asked</a>
+          <a href="#">Private Showroom</a>
+        </nav>
+        <div>
+          <h3 class="footer-title">The Duality Dispatch</h3>
+          <p class="small muted">Fortnightly essays on material, paired perspectives and quiet studio releases.</p>
+          <form class="newsletter" id="newsletter" novalidate>
+            <label class="sr-only" for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="Your email address" autocomplete="email" required>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+          <p class="form-msg" id="formMsg" role="status"></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> ya da. Curated Goods &amp; Apparel. All rights reserved.</p>
+        <nav aria-label="Legal"><a href="#">Privacy policy</a><a href="#">Terms of curation</a><a href="#">Accessibility</a></nav>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

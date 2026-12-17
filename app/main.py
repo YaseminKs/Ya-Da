@@ -43,6 +43,11 @@ def home():
     return FileResponse(BASE_DIR / "index.html")
 
 
+@app.get("/products.html")
+def products_page():
+    return FileResponse(BASE_DIR / "products.html")
+
+
 @app.get("/login.html")
 def login_page():
     return FileResponse(BASE_DIR / "login.html")

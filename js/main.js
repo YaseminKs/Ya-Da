@@ -1,5 +1,6 @@
 /* =========================================================
    ya da — main page interactions
+   Also loaded by products.html for the bag, wishlist, menu and newsletter.
    ========================================================= */
 document.documentElement.classList.add('js');
 
@@ -92,7 +93,7 @@ function cardHTML(p, side) {
     </article>`;
 }
 
-/* ---------- Duality switcher ---------- */
+/* ---------- Duality switcher (main page only) ---------- */
 const grid = document.getElementById('compareGrid');
 const tabs = document.querySelectorAll('.switch-tab');
 const counter = document.getElementById('setCounter');
@@ -119,14 +120,16 @@ function showSet(index) {
   }, 280);
 }
 
-tabs.forEach((tab, i) => tab.addEventListener('click', () => showSet(i)));
-// arrow keys move between tabs
-document.querySelector('.duality-switch').addEventListener('keydown', e => {
-  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-  const next = (currentSet + (e.key === 'ArrowRight' ? 1 : -1) + SETS.length) % SETS.length;
-  showSet(next);
-  tabs[next].focus();
-});
+if (grid) {
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => showSet(i)));
+  // arrow keys move between tabs
+  document.querySelector('.duality-switch').addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const next = (currentSet + (e.key === 'ArrowRight' ? 1 : -1) + SETS.length) % SETS.length;
+    showSet(next);
+    tabs[next].focus();
+  });
+}
 
 /* ---------- Bag + wishlist (event delegation, works after re-render) ---------- */
 const cartCount = document.getElementById('cartCount');
@@ -141,12 +144,37 @@ function showToast(msg) {
   toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
 }
 
-grid.addEventListener('click', e => {
+// Kept while the tab is open, so the main page and the products page show the same bag.
+const BAG_KEY = 'yada-bag';
+
+function saveBag() {
+  sessionStorage.setItem(BAG_KEY, JSON.stringify({ items: cartItems, wishlist: [...wishlist] }));
+}
+function showBag() {
+  cartCount.textContent = `(${cartItems})`;
+  cartBtn.setAttribute('aria-label', `Shopping bag, ${cartItems} item${cartItems === 1 ? '' : 's'}`);
+}
+function restoreBag() {
+  const saved = JSON.parse(sessionStorage.getItem(BAG_KEY));
+  if (!saved) return;
+  cartItems = saved.items;
+  wishlist.clear();
+  saved.wishlist.forEach(name => wishlist.add(name));
+  showBag();
+  document.querySelectorAll('.wish-btn').forEach(btn => {
+    btn.setAttribute('aria-pressed', wishlist.has(btn.closest('.product-card').querySelector('.pc-title').textContent));
+  });
+}
+restoreBag();
+// the Back button can bring back an old copy of the page
+addEventListener('pageshow', e => { if (e.persisted) restoreBag(); });
+
+document.addEventListener('click', e => {
   const add = e.target.closest('.add-to-bag');
   if (add) {
     cartItems += 1;
-    cartCount.textContent = `(${cartItems})`;
-    cartBtn.setAttribute('aria-label', `Shopping bag, ${cartItems} item${cartItems === 1 ? '' : 's'}`);
+    saveBag();
+    showBag();
     cartCount.classList.remove('bump'); void cartCount.offsetWidth; cartCount.classList.add('bump');
     showToast(`${add.dataset.name} added to your bag`);
     return;
@@ -157,6 +185,7 @@ grid.addEventListener('click', e => {
     const saved = wish.getAttribute('aria-pressed') !== 'true';
     wish.setAttribute('aria-pressed', saved);
     saved ? wishlist.add(name) : wishlist.delete(name);
+    saveBag();
     showToast(saved ? `${name} saved` : `${name} removed from saved`);
   }
 });
