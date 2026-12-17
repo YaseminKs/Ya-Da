@@ -8,6 +8,7 @@
 - **Comparative Sets**: an interactive *ya da* switcher that swaps between paired products (Outerwear & Knit / Vessels & Light)
 - Add-to-bag counter, wishlist toggle and confirmation messages
 - Category tiles, brand story, client voices and lookbook sections
+- **All Products** page (`products.html`): the full product list with category filter and sorting; the list itself is in `js/products.js`
 - Newsletter form with email validation
 - Responsive layout for desktop, tablet and mobile, with keyboard support and reduced-motion support
 
