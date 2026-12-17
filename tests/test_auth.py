@@ -176,39 +176,6 @@ def test_login_does_not_expose_password(client):
     assert VALID_USER["password"] not in response.text
     assert "$argon2id$" not in response.text
 
-    response = client.post(
-        "/auth/register", json=VALID_USER
-    )
-
-    assert response.status_code == 201
-    assert set(response.json()) == {"id", "email"}
-    assert VALID_USER["password"] not in response.text
-
-
-def test_login_does_not_expose_password(client):
-    registration = client.post(
-        "/auth/register", json=VALID_USER
-    )
-    assert registration.status_code == 201
-
-    response = client.post(
-        "/auth/login", json=VALID_USER
-    )
-
-    assert response.status_code == 200
-
-    assert set(response.json()) == {
-        "id",
-        "email",
-        "access_token",
-        "token_type"
-    }
-
-    assert "password" not in response.json()
-    assert "password_hash" not in response.json()
-    assert VALID_USER["password"] not in response.text
-    assert "$argon2id$" not in response.text
-
 
 
 def test_sql_injection_login(client):
