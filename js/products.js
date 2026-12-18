@@ -258,4 +258,11 @@ searchToggle.addEventListener('click', () => {
     searchInput.focus();
   }
 });
+const pageParams = new URLSearchParams(window.location.search);
+
+if (pageParams.get('search') === '1') {
+  searchForm.hidden = false;
+  searchToggle.setAttribute('aria-expanded', 'true');
+  searchInput.focus();
+}
 loadProducts();
