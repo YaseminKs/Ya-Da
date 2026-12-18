@@ -1,0 +1,15 @@
+rules:
+  - id: yada-sql-fstring
+    languages:
+      - python
+    severity: ERROR
+    message: >
+      SQL query constructed with an f-string.
+      Review for SQL injection and use parameterized queries.
+    pattern-either:
+      - pattern: $DB.execute(f"...", ...)
+      - patterns:
+          - pattern-inside: |
+              $SQL = f"...{$VALUE}..."
+              ...
+          - pattern: $DB.execute($SQL, ...)
