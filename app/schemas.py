@@ -25,3 +25,10 @@ class LoginResponse(UserResponse):
 
 class LogoutResponse(BaseModel):
     message: str
+class ProductResponse(BaseModel):
+    id: int
+    title: str
+    description: str
+    price_cents: int = Field(ge=0)
+    category: str
+    image_path: str

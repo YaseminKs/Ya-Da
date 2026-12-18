@@ -50,7 +50,20 @@ def init_db():
             CREATE INDEX IF NOT EXISTS idx_sessions_user_id
             ON sessions(user_id)
         """)
-
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS products (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                title TEXT NOT NULL,
+                description TEXT NOT NULL DEFAULT '',
+                price_cents INTEGER NOT NULL
+                    CHECK (
+                        typeof(price_cents) = 'integer'
+                        AND price_cents >= 0
+                    ),
+                category TEXT NOT NULL,
+                image_path TEXT NOT NULL UNIQUE
+            )
+        """)
         connection.commit()
 
     finally:
