@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - yasemin-development
+      - dalya-development
       - main
   pull_request:
     branches:

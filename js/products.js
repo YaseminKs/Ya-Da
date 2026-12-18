@@ -10,7 +10,7 @@
    price is in US dollars. "draft price" marks prices that still have to be confirmed.
    Products that are also on the main page must keep the same title and price there
    (index.html and SETS in main.js). */
-const PRODUCTS = [
+const PRODUCT_METADATA = [
   // clothing
   { title: 'The Structured Camel Coat', price: 520, category: 'clothing', image: 'assets/products/clothing/camel-wool-coat.webp', w: 800, h: 1200, alt: 'Camel belted wool coat', meta: '100% recycled wool', crop: 'top' },
   { title: 'The Burgundy Belted Coat', price: 480, category: 'clothing', image: 'assets/products/clothing/burgundy-wool-coat-elegance.webp', w: 900, h: 1200, alt: 'Burgundy belted wool coat with gathered cuffs, worn over a cream turtleneck', meta: 'Brushed wool, tonal buttons' },
@@ -38,7 +38,19 @@ const PRODUCTS = [
   { title: 'The Ribbed Amber Candle', price: 48, category: 'home', image: 'assets/products/home/warm-ribbed-candle-still-life.webp', w: 1200, h: 800, alt: 'Two lit candles in ribbed amber and clear glass jars', meta: 'Soy & beeswax blend' },
   { title: 'The Olive Branch Mug', price: 32, category: 'home', image: 'assets/products/home/fluted-olive-branch-ceramic-mug.webp', w: 1097, h: 1200, alt: 'Fluted cream ceramic mug painted with olive branches', meta: 'Fluted ceramic, painted branches' } // draft price
 ];
+let PRODUCTS = [];
 
+const IMAGE_METADATA = new Map(
+  PRODUCT_METADATA.map(p => [
+    p.image,
+    {
+      w: p.w,
+      h: p.h,
+      alt: p.alt,
+      crop: p.crop
+    }
+  ])
+);
 const SORTS = {
   featured: null, // the order of the list above
   'price-asc': (a, b) => a.price - b.price,
@@ -56,7 +68,7 @@ function shopCardHTML(p, index) {
   return `
     <li class="product-card shop-card">
       <div class="pc-media">
-        <img src="${p.image}" alt="${escapeHTML(p.alt)}" width="${p.w}" height="${p.h}"${p.crop === 'top' ? ' class="crop-top"' : ''}${index < 8 ? '' : ' loading="lazy"'}>
+        <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.alt)}" width="${p.w}" height="${p.h}"${p.crop === 'top' ? ' class="crop-top"' : ''}${index < 8 ? '' : ' loading="lazy"'}>
         <button class="wish-btn" aria-label="Save ${t}" aria-pressed="${wishlist.has(p.title)}">${HEART_ICON}</button>
       </div>
       <div class="shop-line">
@@ -104,5 +116,49 @@ addEventListener('hashchange', () => {
 });
 sortSelect.addEventListener('change', renderProducts);
 
-readCategory();
-renderProducts();
+
+async function loadProducts() {
+  shopCount.textContent = 'Loading products...';
+
+  try {
+    const response = await fetch('/api/products');
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+      throw new Error('Invalid product response');
+    }
+
+    PRODUCTS = data.map(p => {
+      const metadata = IMAGE_METADATA.get(p.image_path);
+
+      return {
+        id: p.id,
+        title: p.title,
+        price: p.price_cents / 100,
+        category: p.category,
+        image: p.image_path,
+        meta: p.description,
+        w: metadata?.w ?? 900,
+        h: metadata?.h ?? 1200,
+        alt: metadata?.alt ?? p.title,
+        crop: metadata?.crop ?? ''
+      };
+    });
+
+    readCategory();
+    renderProducts();
+
+  } catch (error) {
+    PRODUCTS = [];
+    shopGrid.replaceChildren();
+    shopCount.textContent = 'Unable to load products.';
+    console.error('Product API error:', error);
+  }
+}
+
+loadProducts();
