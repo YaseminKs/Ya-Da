@@ -12,16 +12,31 @@ router = APIRouter(
 
 
 @router.get("", response_model=list[ProductResponse])
-def list_products():
+def list_products(q: str | None = None):
     connection = get_db_connection()
 
     try:
-        rows = connection.execute("""
-            SELECT id, title, description, price_cents,
-                   category, image_path
-            FROM products
-            ORDER BY id
-        """).fetchall()
+        search = (q or "").strip()
+
+        if search:
+            rows = connection.execute(
+                """
+                SELECT id, title, description, price_cents,
+                       category, image_path
+                FROM products
+                WHERE instr(LOWER(title), LOWER(?)) > 0
+                ORDER BY id
+                """,
+                (search,)
+            ).fetchall()
+
+        else:
+            rows = connection.execute("""
+                SELECT id, title, description, price_cents,
+                       category, image_path
+                FROM products
+                ORDER BY id
+            """).fetchall()
 
         return [dict(row) for row in rows]
 

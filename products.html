@@ -33,7 +33,10 @@
       </nav>
 
       <div class="header-actions">
-        <button class="icon-btn" aria-label="Search">
+       <button class="icon-btn" id="searchToggle"
+        type="button" aria-label="Search"
+        aria-expanded="false"
+        aria-controls="productSearchForm">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
         </button>
         <a class="icon-btn" href="login.html" aria-label="Account">
@@ -66,6 +69,27 @@
       <div class="container">
         <h1 class="display" id="shop-title">All Products</h1>
         <p class="body-lg shop-intro">The full ya da collection in one place: clothing, accessories and pieces for the home.</p>
+        
+<form class="shop-search" id="productSearchForm" role="search" hidden>  <label for="productSearch">Search products</label>
+
+  <div class="shop-search-controls">
+    <input
+      type="search"
+      id="productSearch"
+      name="q"
+      placeholder="Search by product name..."
+      autocomplete="off"
+    >
+
+    <button type="submit" class="btn btn-primary">
+      Search
+    </button>
+
+    <button type="button" class="btn btn-soft" id="clearSearch">
+      Clear
+    </button>
+  </div>
+</form>
 
         <div class="shop-toolbar">
           <nav class="filter-chips" aria-label="Product categories">

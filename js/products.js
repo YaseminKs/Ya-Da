@@ -63,6 +63,14 @@ const shopCount = document.getElementById('shopCount');
 const sortSelect = document.getElementById('sortSelect');
 const filterChips = document.querySelectorAll('.filter-chip');
 
+const searchForm = document.getElementById('productSearchForm');
+const searchInput = document.getElementById('productSearch');
+const clearSearch = document.getElementById('clearSearch');
+
+let currentQuery = '';
+let loadState = 'loading';
+let latestRequest = 0;
+
 function shopCardHTML(p, index) {
   const t = escapeHTML(p.title);
   return `
@@ -83,31 +91,60 @@ function shopCardHTML(p, index) {
 /* ---------- Filter (kept in the address, e.g. products.html#home) ---------- */
 let category = 'all';
 
+
 function readCategory() {
   const hash = location.hash.slice(1);
-  if (hash === '') category = 'all';
-  else if (hash === 'all' || PRODUCTS.some(p => p.category === hash)) category = hash;
-  // any other hash, such as #main from the skip link, keeps the current filter
+  const validCategories = ['all', 'clothing', 'accessories', 'home'];
+
+  if (hash === '') {
+    category = 'all';
+  } else if (validCategories.includes(hash)) {
+    category = hash;
+  }
 }
 
+
+
 function renderProducts() {
-  const list = PRODUCTS.filter(p => category === 'all' || p.category === category);
-  const compare = SORTS[sortSelect.value];
-  if (compare) list.sort(compare);
-
-  shopGrid.innerHTML = list.map(shopCardHTML).join('');
-  shopCount.textContent = `${list.length} product${list.length === 1 ? '' : 's'}`;
-
   filterChips.forEach(chip => {
     const own = chip.dataset.category;
     const active = own === category;
+
     chip.classList.toggle('is-active', active);
-    if (active) chip.setAttribute('aria-current', 'true');
-    else chip.removeAttribute('aria-current');
-    // a second click on the selected category goes back to all products
+
+    if (active) {
+      chip.setAttribute('aria-current', 'true');
+    } else {
+      chip.removeAttribute('aria-current');
+    }
+
     chip.setAttribute('href', active ? '#all' : `#${own}`);
   });
+
+  if (loadState !== 'success') {
+    return;
+  }
+
+  const list = PRODUCTS.filter(
+    p => category === 'all' || p.category === category
+  );
+
+  const compare = SORTS[sortSelect.value];
+
+  if (compare) {
+    list.sort(compare);
+  }
+
+  shopGrid.innerHTML = list.map(shopCardHTML).join('');
+
+  if (list.length === 0 && currentQuery) {
+    shopCount.textContent = 'No products match your search.';
+  } else {
+    shopCount.textContent =
+      `${list.length} product${list.length === 1 ? '' : 's'}`;
+  }
 }
+
 
 addEventListener('hashchange', () => {
   const before = category;
@@ -117,11 +154,29 @@ addEventListener('hashchange', () => {
 sortSelect.addEventListener('change', renderProducts);
 
 
-async function loadProducts() {
+
+async function loadProducts(query = '') {
+  const requestId = ++latestRequest;
+
+  currentQuery = query.trim();
+  loadState = 'loading';
+
+  PRODUCTS = [];
+  shopGrid.replaceChildren();
   shopCount.textContent = 'Loading products...';
 
+  const params = new URLSearchParams();
+
+  if (currentQuery) {
+    params.set('q', currentQuery);
+  }
+
+  const url = params.toString()
+    ? `/api/products?${params.toString()}`
+    : '/api/products';
+
   try {
-    const response = await fetch('/api/products');
+    const response = await fetch(url);
 
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
@@ -131,6 +186,10 @@ async function loadProducts() {
 
     if (!Array.isArray(data)) {
       throw new Error('Invalid product response');
+    }
+
+    if (requestId !== latestRequest) {
+      return;
     }
 
     PRODUCTS = data.map(p => {
@@ -150,15 +209,53 @@ async function loadProducts() {
       };
     });
 
+    loadState = 'success';
+
     readCategory();
     renderProducts();
 
   } catch (error) {
+    if (requestId !== latestRequest) {
+      return;
+    }
+
+    loadState = 'error';
     PRODUCTS = [];
+
     shopGrid.replaceChildren();
     shopCount.textContent = 'Unable to load products.';
+
     console.error('Product API error:', error);
   }
 }
 
+
+searchForm.addEventListener('submit', event => {
+  event.preventDefault();
+  loadProducts(searchInput.value);
+});
+
+
+clearSearch.addEventListener('click', () => {
+  searchInput.value = '';
+  loadProducts();
+  searchInput.focus();
+});
+
+const searchToggle = document.getElementById('searchToggle');
+
+searchToggle.addEventListener('click', () => {
+  const isOpening = searchForm.hidden;
+
+  searchForm.hidden = !isOpening;
+
+  searchToggle.setAttribute(
+    'aria-expanded',
+    String(isOpening)
+  );
+
+  if (isOpening) {
+    searchInput.focus();
+  }
+});
 loadProducts();

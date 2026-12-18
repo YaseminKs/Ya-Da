@@ -181,3 +181,123 @@ def test_init_db_preserves_products():
 
     assert len(after) == 1
     assert before == after
+
+
+# Search test data
+@pytest.fixture
+def search_products():
+    insert_product(
+        title="Camel Coat",
+        image_path="assets/camel.webp"
+    )
+
+    insert_product(
+        title="Burgundy Coat",
+        image_path="assets/burgundy.webp"
+    )
+
+    insert_product(
+        title="Leather Bag",
+        image_path="assets/bag.webp"
+    )
+
+
+# SEARCH-01: Normal search
+def test_search_matching_products(search_products):
+    response = client.get(
+        "/api/products", params={"q": "coat"}
+    )
+
+    assert response.status_code == 200
+    assert [p["title"] for p in response.json()] == [
+        "Camel Coat",
+        "Burgundy Coat"
+    ]
+
+
+# SEARCH-02: Case-insensitive search
+def test_search_case_insensitive(search_products):
+    response = client.get(
+        "/api/products", params={"q": "COAT"}
+    )
+
+    assert response.status_code == 200
+    assert len(response.json()) == 2
+
+
+# SEARCH-03: Empty search
+def test_search_empty_query(search_products):
+    response = client.get(
+        "/api/products", params={"q": ""}
+    )
+
+    assert response.status_code == 200
+    assert len(response.json()) == 3
+
+
+# SEARCH-04: Whitespace-only search
+def test_search_whitespace_query(search_products):
+    response = client.get(
+        "/api/products", params={"q": "   "}
+    )
+
+    assert response.status_code == 200
+    assert len(response.json()) == 3
+
+
+# SEARCH-05: No matching products
+def test_search_no_matches(search_products):
+    response = client.get(
+        "/api/products", params={"q": "nonexistent"}
+    )
+
+    assert response.status_code == 200
+    assert response.json() == []
+
+
+# SEARCH-06: Leading and trailing whitespace
+def test_search_trimmed_query(search_products):
+    response = client.get(
+        "/api/products", params={"q": "  coat  "}
+    )
+
+    assert response.status_code == 200
+    assert len(response.json()) == 2
+
+
+# SEARCH-07: Special characters
+@pytest.mark.parametrize("query", ["%", "_", "'", '"'])
+def test_search_special_characters(search_products, query):
+    response = client.get(
+        "/api/products", params={"q": query}
+    )
+
+    assert response.status_code == 200
+    assert response.json() == []
+
+
+# SEARCH-08: SQL injection resistance
+def test_search_sql_injection(search_products):
+    response = client.get(
+        "/api/products",
+        params={"q": "' OR 1=1 --"}
+    )
+
+    assert response.status_code == 200
+    assert response.json() == []
+
+    normal_response = client.get("/api/products")
+
+    assert normal_response.status_code == 200
+    assert len(normal_response.json()) == 3
+
+
+# SEARCH-09: Search with an empty database
+def test_search_empty_database():
+    response = client.get(
+        "/api/products", params={"q": "coat"}
+    )
+
+    assert response.status_code == 200
+    assert response.json() == []
+
