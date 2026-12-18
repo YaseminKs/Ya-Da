@@ -131,64 +131,421 @@ if (grid) {
   });
 }
 
-/* ---------- Bag + wishlist (event delegation, works after re-render) ---------- */
+
+/* ---------- Bag + wishlist ---------- */
+
 const cartCount = document.getElementById('cartCount');
 const cartBtn = document.getElementById('cartBtn');
 const toast = document.getElementById('toast');
+
+const BAG_KEY = 'yada-bag';
+const SESSION_KEY = 'yada-session';
+
 let toastTimer;
+let cartBusy = false;
 
 function showToast(msg) {
   toast.textContent = msg;
   toast.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  toastTimer = setTimeout(
+    () => toast.classList.remove('show'), 2600
+  );
 }
 
-// Kept while the tab is open, so the main page and the products page show the same bag.
-const BAG_KEY = 'yada-bag';
+function getCartToken() {
+  return sessionStorage.getItem(SESSION_KEY)
+    || localStorage.getItem(SESSION_KEY);
+}
+
+/* ---------- Wishlist storage ---------- */
 
 function saveBag() {
-  sessionStorage.setItem(BAG_KEY, JSON.stringify({ items: cartItems, wishlist: [...wishlist] }));
+  sessionStorage.setItem(
+    BAG_KEY,
+    JSON.stringify({ wishlist: [...wishlist] })
+  );
 }
+
+function restoreWishlist() {
+  try {
+    const saved = JSON.parse(
+      sessionStorage.getItem(BAG_KEY)
+    );
+
+    wishlist.clear();
+
+    if (Array.isArray(saved?.wishlist)) {
+      saved.wishlist.forEach(name => wishlist.add(name));
+    }
+
+    document.querySelectorAll('.wish-btn').forEach(btn => {
+      const title = btn.closest('.product-card')
+        ?.querySelector('.pc-title');
+
+      if (title) {
+        btn.setAttribute(
+          'aria-pressed',
+          String(wishlist.has(title.textContent))
+        );
+      }
+    });
+
+    saveBag();
+  } catch {
+    sessionStorage.removeItem(BAG_KEY);
+  }
+}
+
+/* ---------- Cart dialog ---------- */
+
+const cartDialog = document.createElement('dialog');
+
+cartDialog.className = 'cart-dialog';
+cartDialog.setAttribute('aria-labelledby', 'cartTitle');
+
+cartDialog.innerHTML = `
+  <div class="cart-dialog-header">
+    <h2 id="cartTitle">Your shopping bag</h2>
+    <button type="button" class="btn btn-soft"
+      id="closeCart">Close</button>
+  </div>
+  <p id="cartStatus" role="status"></p>
+  <div id="cartList"></div>
+  <div class="cart-total" id="cartTotal"></div>
+`;
+
+document.body.appendChild(cartDialog);
+
+const cartList = document.getElementById('cartList');
+const cartTotal = document.getElementById('cartTotal');
+const cartStatus = document.getElementById('cartStatus');
+
+document.getElementById('closeCart')
+  .addEventListener('click', () => cartDialog.close());
+
+function formatCartPrice(cents) {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD'
+  }).format(cents / 100);
+}
+
 function showBag() {
   cartCount.textContent = `(${cartItems})`;
-  cartBtn.setAttribute('aria-label', `Shopping bag, ${cartItems} item${cartItems === 1 ? '' : 's'}`);
+
+  cartBtn.setAttribute(
+    'aria-label',
+    `Shopping bag, ${cartItems} item${cartItems === 1 ? '' : 's'}`
+  );
 }
-function restoreBag() {
-  const saved = JSON.parse(sessionStorage.getItem(BAG_KEY));
-  if (!saved) return;
-  cartItems = saved.items;
-  wishlist.clear();
-  saved.wishlist.forEach(name => wishlist.add(name));
+
+function clearCartView() {
+  cartItems = 0;
   showBag();
-  document.querySelectorAll('.wish-btn').forEach(btn => {
-    btn.setAttribute('aria-pressed', wishlist.has(btn.closest('.product-card').querySelector('.pc-title').textContent));
-  });
+  cartList.replaceChildren();
+  cartTotal.textContent = '';
+  cartStatus.textContent = '';
 }
-restoreBag();
-// the Back button can bring back an old copy of the page
-addEventListener('pageshow', e => { if (e.persisted) restoreBag(); });
+
+function renderCart(data) {
+  cartItems = data.total_quantity;
+  showBag();
+
+  cartList.replaceChildren();
+  cartStatus.textContent = '';
+
+  if (data.items.length === 0) {
+    cartStatus.textContent = 'Your bag is empty.';
+  }
+
+  data.items.forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'cart-item';
+
+    const details = document.createElement('div');
+
+    const title = document.createElement('strong');
+    title.textContent = item.title;
+
+    const quantity = document.createElement('p');
+    quantity.textContent =
+      `Quantity: ${item.quantity} | ${formatCartPrice(item.price_cents)} each`;
+
+    const subtotal = document.createElement('p');
+    subtotal.textContent =
+      formatCartPrice(item.subtotal_cents);
+
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'btn btn-soft';
+    remove.textContent = 'Remove';
+
+    remove.addEventListener('click', () => {
+      removeCartItem(item.product_id);
+    });
+
+    details.append(title, quantity, subtotal);
+    row.append(details, remove);
+    cartList.appendChild(row);
+  });
+
+  cartTotal.textContent =
+    `Total: ${formatCartPrice(data.total_cents)}`;
+}
+
+/* ---------- Authenticated Cart API ---------- */
+
+async function cartRequest(path, method = 'GET', body) {
+  const token = getCartToken();
+
+  if (!token) {
+    clearCartView();
+    throw new Error('Please sign in to use your bag.');
+  }
+
+  const headers = {
+    Authorization: `Bearer ${token}`
+  };
+
+  const options = {
+    method,
+    headers,
+    cache: 'no-store'
+  };
+
+  if (body !== undefined) {
+    headers['Content-Type'] = 'application/json';
+    options.body = JSON.stringify(body);
+  }
+
+  const response = await fetch(path, options);
+
+  if (token !== getCartToken()) {
+    clearCartView();
+    throw new Error('Your session has changed.');
+  }
+
+  if (response.status === 401) {
+    sessionStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem(SESSION_KEY);
+
+    clearCartView();
+
+    throw new Error(
+      'Your session has expired. Please sign in again.'
+    );
+  }
+
+  if (!response.ok) {
+    throw new Error(
+      `Unable to update your bag (HTTP ${response.status}).`
+    );
+  }
+
+  const data = await response.json();
+
+  if (token !== getCartToken()) {
+    clearCartView();
+    throw new Error('Your session has changed.');
+  }
+
+  return data;
+}
+
+/* ---------- Load cart ---------- */
+
+async function loadCart() {
+  if (cartBusy) return;
+
+  if (!getCartToken()) {
+    clearCartView();
+    cartStatus.textContent = 'Please sign in to view your bag.';
+    return;
+  }
+
+  cartBusy = true;
+
+  try {
+    const data = await cartRequest('/api/cart');
+    renderCart(data);
+  } catch (error) {
+    clearCartView();
+    cartStatus.textContent = error.message;
+  } finally {
+    cartBusy = false;
+  }
+}
+
+/* ---------- Resolve home-page product IDs ---------- */
+
+async function resolveProductId(button) {
+  const id = Number(button.dataset.productId);
+
+  if (Number.isSafeInteger(id) && id > 0) {
+    return id;
+  }
+
+  const image = button.closest('.product-card')
+    ?.querySelector('.pc-media img');
+
+  const imagePath = image?.getAttribute('src');
+
+  const response = await fetch('/api/products');
+
+  if (!response.ok) {
+    throw new Error('Unable to load products.');
+  }
+
+  const products = await response.json();
+
+  const product = products.find(
+    p => p.image_path === imagePath
+  );
+
+  if (!product) {
+    throw new Error('Product not found.');
+  }
+
+  return product.id;
+}
+
+/* ---------- Add product ---------- */
+
+async function addCartItem(button) {
+  if (cartBusy) return;
+
+  if (!getCartToken()) {
+    clearCartView();
+    showToast('Please sign in to add products.');
+    window.location.href = 'login.html';
+    return;
+  }
+
+  cartBusy = true;
+  button.disabled = true;
+
+  const originalToken = getCartToken();
+
+  try {
+    const productId = await resolveProductId(button);
+
+    if (originalToken !== getCartToken()) {
+      throw new Error('Your session has changed.');
+    }
+
+    const data = await cartRequest(
+      '/api/cart/items',
+      'POST',
+      {
+        product_id: productId,
+        quantity: 1
+      }
+    );
+
+    renderCart(data);
+
+    cartCount.classList.remove('bump');
+    void cartCount.offsetWidth;
+    cartCount.classList.add('bump');
+
+    showToast(`${button.dataset.name} added to your bag`);
+
+  } catch (error) {
+    showToast(error.message);
+  } finally {
+    button.disabled = false;
+    cartBusy = false;
+  }
+}
+
+/* ---------- Remove product ---------- */
+
+async function removeCartItem(productId) {
+  if (cartBusy) return;
+
+  cartBusy = true;
+
+  try {
+    const data = await cartRequest(
+      `/api/cart/items/${productId}`,
+      'DELETE'
+    );
+
+    renderCart(data);
+    showToast('Product removed from your bag.');
+
+  } catch (error) {
+    cartStatus.textContent = error.message;
+  } finally {
+    cartBusy = false;
+  }
+}
+
+/* ---------- Event delegation ---------- */
+
+cartBtn.addEventListener('click', () => {
+  if (!getCartToken()) {
+    clearCartView();
+    window.location.href = 'login.html';
+    return;
+  }
+
+  if (!cartDialog.open) {
+    cartDialog.showModal();
+  }
+
+  loadCart();
+});
 
 document.addEventListener('click', e => {
   const add = e.target.closest('.add-to-bag');
+
   if (add) {
-    cartItems += 1;
-    saveBag();
-    showBag();
-    cartCount.classList.remove('bump'); void cartCount.offsetWidth; cartCount.classList.add('bump');
-    showToast(`${add.dataset.name} added to your bag`);
+    addCartItem(add);
     return;
   }
+
   const wish = e.target.closest('.wish-btn');
+
   if (wish) {
-    const name = wish.closest('.product-card').querySelector('.pc-title').textContent;
-    const saved = wish.getAttribute('aria-pressed') !== 'true';
-    wish.setAttribute('aria-pressed', saved);
+    const name = wish.closest('.product-card')
+      .querySelector('.pc-title').textContent;
+
+    const saved =
+      wish.getAttribute('aria-pressed') !== 'true';
+
+    wish.setAttribute('aria-pressed', String(saved));
+
     saved ? wishlist.add(name) : wishlist.delete(name);
+
     saveBag();
-    showToast(saved ? `${name} saved` : `${name} removed from saved`);
+
+    showToast(
+      saved ? `${name} saved` : `${name} removed from saved`
+    );
   }
 });
+
+restoreWishlist();
+loadCart();
+
+addEventListener('pageshow', e => {
+  if (e.persisted) {
+    clearCartView();
+    restoreWishlist();
+    loadCart();
+  }
+});
+
+addEventListener('storage', e => {
+  if (e.key === SESSION_KEY || e.key === null) {
+    clearCartView();
+    cartDialog.close();
+    loadCart();
+  }
+});
+
 
 /* ---------- Mobile menu ---------- */
 const menuToggle = document.getElementById('menuToggle');

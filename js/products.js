@@ -84,7 +84,7 @@ function shopCardHTML(p, index) {
         <span class="shop-price">$${p.price}</span>
       </div>
       <p class="pc-desc">${escapeHTML(p.meta)}</p>
-      <button class="btn btn-soft add-to-bag" data-name="${t}" aria-label="Add to bag: ${t}">${BAG_ICON}Add to bag</button>
+      <button class="btn btn-soft add-to-bag" data-product-id="${p.id}" data-name="${t}" aria-label="Add to bag: ${t}">${BAG_ICON}Add to bag</button>
     </li>`;
 }
 

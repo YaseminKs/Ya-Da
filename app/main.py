@@ -1,7 +1,7 @@
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
-
+from app.cart import router as cart_router
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
@@ -24,6 +24,7 @@ app = FastAPI(
 
 app.include_router(auth_router)
 app.include_router(products_router)
+app.include_router(cart_router)
 app.mount(
     "/css", StaticFiles(directory=BASE_DIR / "css"), name="css"
 )

@@ -349,3 +349,60 @@ h1, h2, h3, p, dl, dd, figure, blockquote { margin: 0; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- Shopping cart dialog ---------- */
+
+.cart-dialog {
+  width: min(540px, 92vw);
+  max-height: 85vh;
+  margin: auto;
+  padding: 28px;
+  border: 1px solid #d8d0c5;
+  border-radius: 12px;
+  background: #F8F5F0;
+  color: #292722;
+  overflow-y: auto;
+}
+
+.cart-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.cart-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.cart-dialog-header h2 {
+  font-size: 24px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #d8d0c5;
+}
+
+.cart-item p {
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+.cart-total {
+  margin-top: 24px;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: right;
+}
+
+#cartStatus {
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+

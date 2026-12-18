@@ -64,6 +64,29 @@ def init_db():
                 image_path TEXT NOT NULL UNIQUE
             )
         """)
+
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS cart_items (
+                user_id INTEGER NOT NULL,
+                product_id INTEGER NOT NULL,
+                quantity INTEGER NOT NULL DEFAULT 1
+                    CHECK (
+                        typeof(quantity) = 'integer'
+                        AND quantity > 0
+                    ),
+
+                PRIMARY KEY (user_id, product_id),
+
+                FOREIGN KEY (user_id)
+                    REFERENCES users(id)
+                    ON DELETE CASCADE,
+
+                FOREIGN KEY (product_id)
+                    REFERENCES products(id)
+                    ON DELETE CASCADE
+            )
+        """)
+
         connection.commit()
 
     finally:
