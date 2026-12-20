@@ -105,3 +105,69 @@ jobs:
           name: semgrep-report
           path: reports/semgrep.json
           if-no-files-found: error
+  dast:
+    name: DAST - OWASP ZAP
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      ZAP_IMAGE: ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Build application image
+        run: docker build -t ya-da:test .
+
+      - name: Start isolated test environment
+        run: |
+          docker network create --internal ya-da-dast
+          docker run -d --name ya-da-test \
+            --network ya-da-dast \
+            ya-da:test
+
+      - name: Wait for application
+        run: |
+          for attempt in {1..30}; do
+            if docker exec ya-da-test python -c 'import urllib.request; print(urllib.request.urlopen("http://127.0.0.1:10000/health", timeout=2).read().decode())' 2>/dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs ya-da-test
+          exit 1
+
+      - name: Seed test products
+        run: docker exec ya-da-test python -m app.seed_products
+
+      - name: Pull ZAP image
+        run: docker pull "$ZAP_IMAGE"
+
+      - name: Create reports directory
+        run: install -d -m 0777 reports/dast
+
+      - name: Run ZAP API scan
+        run: |
+          docker run --rm --network ya-da-dast \
+            --mount "type=bind,source=$GITHUB_WORKSPACE/.zap,target=/zap/config,readonly" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE/reports/dast,target=/zap/wrk" \
+            "$ZAP_IMAGE" zap-api-scan.py \
+            -t /zap/config/products-openapi.yaml -f openapi \
+            --hook /zap/config/products_hook.py \
+            -z "-silent" \
+            -r zap-products.html -J zap-products.json
+
+      - name: Upload DAST reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-report
+          path: reports/dast/
+          if-no-files-found: error
+
+      - name: Clean up test environment
+        if: always()
+        run: |
+          docker rm -f ya-da-test || true
+          docker network rm ya-da-dast || true

@@ -13,6 +13,10 @@ RUN useradd --create-home appuser \
 
 COPY --chown=appuser:appuser . .
 
+RUN mkdir -p /app/data \
+    && chown appuser:appuser /app/data
+
+
 USER appuser
 
 EXPOSE 10000
