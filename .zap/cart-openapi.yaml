@@ -1,0 +1,60 @@
+openapi: 3.0.3
+info:
+  title: Ya-Da Cart API Scan
+  version: "1.0"
+
+servers:
+  - url: http://ya-da-test:10000
+
+security:
+  - bearerAuth: []
+
+paths:
+  /api/cart:
+    get:
+      operationId: getCart
+      responses:
+        "200":
+          description: Shopping cart
+
+  /api/cart/items:
+    post:
+      operationId: addCartItem
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - product_id
+              properties:
+                product_id:
+                  type: integer
+                  default: 1
+                quantity:
+                  type: integer
+                  default: 1
+      responses:
+        "200":
+          description: Item added to cart
+
+  /api/cart/items/{product_id}:
+    delete:
+      operationId: removeCartItem
+      parameters:
+        - name: product_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            default: 1
+      responses:
+        "200":
+          description: Item removed from cart
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
