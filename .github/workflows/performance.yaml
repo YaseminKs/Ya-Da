@@ -1,0 +1,39 @@
+name: CI Performance Comparison
+
+run-name: "Performance ${{ inputs.configuration }} - Trial ${{ inputs.trial }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      configuration:
+        description: Pipeline configuration
+        required: true
+        type: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+        default: A
+
+      trial:
+        description: Measurement trial
+        required: true
+        type: choice
+        options:
+          - pilot
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - "5"
+        default: pilot
+
+permissions:
+  contents: read
+
+jobs:
+  performance:
+    uses: ./.github/workflows/ci.yml
+    with:
+      configuration: ${{ inputs.configuration }}
