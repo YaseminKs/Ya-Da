@@ -22,6 +22,12 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    return response
+
 app.include_router(auth_router)
 app.include_router(products_router)
 app.include_router(cart_router)
