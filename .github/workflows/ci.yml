@@ -34,7 +34,17 @@ jobs:
         run: python -m pip check
 
       - name: Run tests
-        run: python -m pytest -q
+        run: |
+          mkdir -p reports
+          python -m pytest -q --junitxml=reports/pytest.xml
+
+      - name: Upload pytest report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-report
+          path: reports/pytest.xml
+          if-no-files-found: error
 
   sca:
     name: SCA - Dependency Security Scan
@@ -157,7 +167,25 @@ jobs:
             --hook /zap/config/products_hook.py \
             -z "-silent" \
             -r zap-products.html -J zap-products.json
+      - name: Run authenticated cart DAST scan
+        run: |
+          token="$(docker exec -i ya-da-test python - < .zap/create_cart_session.py)"
+          test -n "$token"
+          echo "::add-mask::$token"
+          export ZAP_AUTH_HEADER_VALUE="Bearer $token"
 
+          docker run --rm --network ya-da-dast \
+            --env ZAP_AUTH_HEADER_VALUE \
+            --env ZAP_AUTH_HEADER=Authorization \
+            --env ZAP_AUTH_HEADER_SITE=ya-da-test \
+            --mount "type=bind,source=$GITHUB_WORKSPACE/.zap,target=/zap/config,readonly" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE/reports/dast,target=/zap/wrk" \
+            "$ZAP_IMAGE" zap-api-scan.py \
+            -t /zap/config/cart-openapi.yaml -f openapi \
+            --hook /zap/config/cart_hook.py \
+            -c /zap/config/cart-rules.conf \
+            -z "-silent" \
+            -r zap-cart.html -J zap-cart.json
       - name: Upload DAST reports
         if: always()
         uses: actions/upload-artifact@v4
