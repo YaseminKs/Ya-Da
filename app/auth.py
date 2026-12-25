@@ -68,7 +68,8 @@ def get_current_user(
 @router.post(
     "/register",
     response_model=UserResponse,
-    status_code=status.HTTP_200_OK
+    status_code=status.HTTP_201_CREATED 
+)
 def register(user: UserRegister):
     email = user.email.lower()
     password_hash = hash_password(user.password)
