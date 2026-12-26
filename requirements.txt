@@ -31,4 +31,4 @@ dnspython==2.9.2
 email-validator==2.4.0
 coverage==7.18.0
 pytest-cov==7.1.0
-
+requests==2.31.0
