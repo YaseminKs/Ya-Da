@@ -68,7 +68,7 @@ def get_current_user(
 @router.post(
     "/register",
     response_model=UserResponse,
-    status_code=status.HTTP_201_CREATED 
+    status_code=status.HTTP_200_OK 
 )
 def register(user: UserRegister):
     email = user.email.lower()
@@ -177,3 +177,6 @@ def logout(
     return {
         "message": "Logged out successfully"
     }
+#git add app/auth.py
+#git commit -m "Fix: restore correct registration status code"
+#git push
