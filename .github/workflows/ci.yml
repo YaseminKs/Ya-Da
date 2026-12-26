@@ -194,6 +194,30 @@ jobs:
             -c /zap/config/cart-rules.conf \
             -z "-silent" \
             -r zap-cart.html -J zap-cart.json
+      - name: ZAP demo - missing security header
+        if: github.head_ref == 'demo-dast'
+        run: |
+          docker run -d --rm --name ya-da-dast-demo \
+            --network ya-da-dast ya-da:test \
+            python -m uvicorn dast_demo_app:app \
+            --app-dir /app/tests/fixtures --host 0.0.0.0 --port 10000
+          trap 'docker stop ya-da-dast-demo >/dev/null' EXIT
+
+          for attempt in {1..20}; do
+            if docker exec ya-da-dast-demo python -c 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:10000/", timeout=2)' 2>/dev/null; then
+              break
+            fi
+            if [ "$attempt" -eq 20 ]; then exit 1; fi
+            sleep 1
+          done
+
+          printf '10021\tFAIL\tMissing security header\n' > reports/dast/demo-rules.conf
+
+          docker run --rm --network ya-da-dast \
+            --mount "type=bind,source=$GITHUB_WORKSPACE/reports/dast,target=/zap/wrk" \
+            "$ZAP_IMAGE" zap-baseline.py --autooff \
+            -t http://ya-da-dast-demo:10000/ \
+            -c demo-rules.conf -i -z "-silent" -r zap-demo.html
       - name: Upload DAST reports
         if: always()
         uses: actions/upload-artifact@v4
