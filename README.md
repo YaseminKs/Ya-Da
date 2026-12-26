@@ -1,713 +1,385 @@
-# ya da — Curated Goods & Apparel
+# Ya-Da — Curated Goods & Apparel
 
-*"Ya da"* means *"or"* in Turkish. **ya da** is a concept e-commerce website that shows products in curated pairs (*this, ya da that*), so shoppers choose between two well-considered options instead of scrolling an endless catalog.
+**Integration and Performance Analysis of Automated Security Testing in CI/CD Pipelines Using the Ya-Da Mini E-Commerce Application**
 
-## Features (main page)
+*Ya da* means *or* in Turkish. Ya-Da is a mini e-commerce application built around curated product pairs: this, *ya da* that. Its storefront presents fashion and lifestyle products so users can compare and choose between selected items.
 
-- Editorial hero that shows two products side by side
-- **Comparative Sets**: an interactive *ya da* switcher that swaps between paired products (Outerwear & Knit / Vessels & Light)
-- Add-to-bag counter, wishlist toggle and confirmation messages
-- Category tiles, brand story, client voices and lookbook sections
-- **All Products** page (`products.html`): the full product list with category filter and sorting; the list itself is in `js/products.js`
-- Newsletter form with email validation
-- Responsive layout for desktop, tablet and mobile, with keyboard support and reduced-motion support
+The application is also the **System Under Test (SUT)** for a Software Test Engineering course project at Marmara University. The main focus is automated testing and the integration and evaluation of security checks in a continuous integration pipeline.
 
-## Built with
-
-- HTML5, CSS3 (custom properties, Grid, Flexbox) and vanilla JavaScript, with no frameworks or build step
-- Google Fonts: Newsreader and Manrope
-- Design system: [`DESIGN.md`](DESIGN.md) ("Curated Duality")
-
-# Automated Security Testing in CI/CD
+**Authors:** Yasemin Koçbıyık and Dalya J. M. Lubbad  
+**Course:** Software Test Engineering  
+**Application:** Ya-Da Mini E-Commerce  
+**Status:** Application development, automated CI checks, controlled security experiments and performance evaluation completed within the defined project scope.
 
 ## 1. Project Overview
 
-**ya da** is an e-commerce web application used as a testing environment for the Software Test Engineering project **Automated Security Testing in CI/CD** (*CI/CD Sürecinde Otomatik Güvenlik Testleri*).
+The project investigates how automated security testing can be added to an existing functional testing workflow and how the additional checks affect security findings and CI execution time.
 
-The main focus of this project is to design, implement, and automate security tests rather than only developing an e-commerce website.
+- **RQ1:** How does adding SAST, SCA and DAST to a CI pipeline affect security issue detection compared with pytest alone?
+- **RQ2:** How does integrating automated security testing affect overall CI pipeline execution time?
 
-The application provides realistic shopping scenarios where selected security vulnerabilities can be tested in a controlled environment.
+The evaluation uses four incremental pipeline configurations and five measured runs per configuration (20 measured runs in total). Security experiments are conducted separately from the performance measurements.
 
-Automated tests and security scanning tools will be integrated into GitHub Actions. When developers push changes or open pull requests, the configured tests will run automatically and report their results.
+The project integrates automated checks into CI. Automated production deployment is not implemented as part of this study.
 
-**Course:** Software Test Engineering  
-**Application:** ya da — E-Commerce Website  
-**Project Type:** Automated Security Testing / CI/CD / DevSecOps  
-**Status:** Implementation and local verification; SCA CI verification pending
+## 2. Application Features
 
----
-
-## 2. Project Objectives
-
-The objectives of this project are to:
-
-1. Develop or adapt a functional e-commerce web application.
-2. Identify security risks related to common e-commerce operations.
-3. Design security test cases with clear inputs and expected results.
-4. Implement automated security tests.
-5. Integrate security testing tools into a CI/CD pipeline.
-6. Automatically execute tests after code changes.
-7. Report security findings and failed test cases.
-8. Fix selected vulnerabilities and verify the fixes.
-9. Evaluate test results, execution time, and detection effectiveness.
-
----
-
-## 3. E-Commerce Application
-
-### 3.1 Application Description
-
-The **ya da** application is a fashion and lifestyle e-commerce website.
-
-It will allow customers to browse products, manage shopping carts, apply discount coupons, and place simulated orders.
-
-The application will also include user accounts and basic administrative functionality.
-
-Real payment processing is outside the project scope. Checkout operations will be simulated.
-
-### 3.2 Planned Application Features
-
-| Feature | Description |
+| Feature | Implementation |
 |---|---|
-| User Registration | Create a customer account |
-| Login / Logout | Authenticate users |
-| Product Catalog | Browse available products |
-| Product Details | View descriptions, images, and prices |
-| Product Search | Search for products |
-| Shopping Cart | Add, remove, and update items |
-| Price Calculation | Calculate totals using server-side product data |
-| Discount Coupons | Apply and validate discount codes |
-| Checkout | Create simulated orders |
-| Order History | View the user's previous orders |
-| Admin Panel | Manage products and prices |
+| Storefront | Responsive interface, curated product pairs, category browsing and product presentation |
+| Product catalog | Product listing, search, filtering and sorting; product data is available through the backend API |
+| User accounts | Registration and login |
+| Authentication | Password verification and bearer-token-based sessions |
+| Session management | Authenticated identity lookup, session expiration and logout |
+| Shopping cart | Authenticated cart operations with user-level data isolation |
+| Database | SQLite storage for users, sessions, products and cart data |
 
-This table describes the intended scope. Registration and authentication/session components are implemented; remaining features are subject to implementation and verification.
+The storefront is developed with HTML, CSS and vanilla JavaScript. The Python backend uses FastAPI and SQLite. The catalog includes seeded product data for controlled testing.
 
----
+Real payments, full order management, discount-coupon workflows and administrative features were not evaluated in this project. They are not presented as completed security-testing scenarios.
 
-## 4. Project Scope
+## 3. Technologies and Tools
 
-The project consists of three main components.
-
-### 4.1 E-Commerce Application
-
-The application is the **System Under Test (SUT)**.
-
-Its purpose is to provide realistic functionality for security testing.
-
-### 4.2 Automated Security Tests
-
-Security tests will be designed and implemented to verify selected security requirements.
-
-Two main testing approaches will be used:
-
-**Behavioral Security Testing**
-
-Automated tests will send requests to the application and verify its responses.
-
-Examples include:
-- Price manipulation
-- Unauthorized order access
-- Coupon usage restrictions
-
-**Static Security Analysis**
-
-Security scanning tools will analyze source code or dependencies without requiring the complete application to run.
-
-Examples include:
-- Unsafe SQL query patterns
-- Hardcoded secrets
-- Known dependency vulnerabilities
-
-### 4.3 CI/CD Automation
-
-GitHub Actions will execute the configured tests and scanning tools automatically.
-
-GitHub Actions is responsible for test execution and reporting. The test scripts and security scanning tools are responsible for checking the application.
-
----
-
-## 5. Security Testing Scenarios
-
-The following security test cases define the project plan. SEC-006 has been verified locally; other scenarios below remain planned unless separately documented.
-
-| Test ID | Security Scenario | Test Type | Proposed Tool |
-|---|---|---|---|
-| SEC-001 | Price Manipulation | Behavioral / API | pytest |
-| SEC-002 | SQL Injection | Static Analysis | Semgrep |
-| SEC-003 | Broken Access Control | Behavioral / API | pytest |
-| SEC-004 | Coupon Abuse | Behavioral / API | pytest |
-| SEC-005 | Hardcoded Secrets | Secret Scanning | Gitleaks |
-| SEC-006 | Vulnerable Dependencies | Dependency Scanning | pip-audit |
-| SEC-007 | Cross-Site Scripting (XSS) | Static Analysis / Security Test | Semgrep / pytest |
-
-The final set of tests will depend on the implemented application features and selected scanning rules.
-
-### SEC-001: Price Manipulation
-
-**Objective:** Verify that customers cannot modify product prices during checkout.
-
-**Preconditions:**
-- A test product exists.
-- Its server-side price is $100.
-- The checkout endpoint is available.
-
-**Test Steps:**
-
-1. Select the product.
-2. Prepare a checkout request.
-3. Include a manipulated price of $1.
-4. Send the request to the application.
-5. Check the final price calculated by the server.
-
-**Expected Result:**
-
-The server must use the trusted product price of $100 rather than accepting the manipulated client-side price.
-
-**Failure Condition:**
-
-The application accepts the manipulated price and creates an order with an incorrect total.
-
-**Testing Tool:** pytest
-
-### SEC-002: SQL Injection
-
-**Objective:** Identify unsafe SQL query construction involving untrusted input.
-
-**Test Steps:**
-
-1. Identify database operations that process user input.
-2. Configure appropriate Semgrep rules.
-3. Scan the application source code.
-4. Review reported unsafe query patterns.
-5. Replace unsafe queries with parameterized queries where necessary.
-6. Run the scan again.
-
-**Expected Result:**
-
-The selected unsafe query patterns are detected in the vulnerable test version and no longer reported after correction.
-
-**Testing Tool:** Semgrep
-
-**Note:** Static analysis cannot guarantee detection of every SQL injection vulnerability.
-
-### SEC-003: Broken Access Control
-
-**Objective:** Verify that users cannot access orders belonging to other users.
-
-**Preconditions:**
-- Two test accounts exist: User A and User B.
-- User B owns a test order.
-
-**Test Steps:**
-
-1. Log in as User A.
-2. Send a request for User B's order.
-3. Examine the response.
-
-**Expected Result:**
-
-Access is denied, typically with HTTP 403 or an appropriate non-disclosing response.
-
-**Failure Condition:**
-
-User A receives User B's private order information.
-
-**Testing Tool:** pytest
-
-### SEC-004: Coupon Abuse
-
-**Objective:** Verify that discount coupons follow their defined restrictions.
-
-**Test Steps:**
-
-1. Create a coupon with a limited usage count.
-2. Apply the coupon up to the allowed limit.
-3. Attempt to use it again.
-4. Check the application's response and order total.
-
-**Expected Result:**
-
-The application rejects coupon usage beyond the configured limit.
-
-**Failure Condition:**
-
-The application allows unauthorized additional discounts.
-
-**Testing Tool:** pytest
-
-### SEC-005: Hardcoded Secrets
-
-**Objective:** Detect sensitive credentials accidentally stored in source code.
-
-**Test Steps:**
-
-1. Prepare a controlled test file containing a fake credential matching a configured scanning rule.
-2. Run the secret scanner.
-3. Review the findings.
-4. Remove the test credential.
-5. Run the scanner again.
-
-**Expected Result:**
-
-The fake credential is reported in the test version and the finding disappears after removal.
-
-**Testing Tool:** Gitleaks
-
-**Important:** Real passwords, tokens, and credentials must never be introduced for testing.
-
-### SEC-006: Vulnerable Dependencies
-
-**Objective:** Identify known vulnerabilities in third-party Python packages.
-
-**Test Steps:**
-
-1. Prepare the dependency list.
-2. Run the dependency scanner.
-3. Review the reported vulnerabilities.
-4. Update affected packages where compatible fixes exist.
-5. Run the scan again.
-
-**Expected Result:**
-
-Known vulnerabilities affecting the selected dependency versions are reported.
-
-**Testing Tool:** pip-audit
-
-### SEC-007: Cross-Site Scripting (XSS)
-
-**Objective:** Check whether untrusted input can be rendered unsafely in application pages.
-
-**Test Steps:**
-
-1. Identify relevant user-input fields.
-2. Configure applicable static analysis rules.
-3. Add controlled tests for output handling where appropriate.
-4. Execute the tests.
-5. Correct unsafe output handling.
-6. Repeat the tests.
-
-**Expected Result:**
-
-Untrusted input is safely handled and does not execute as unintended browser code.
-
-**Testing Tools:** Semgrep and pytest
-
----
-
-## 6. Tools and Technologies
-
-| Tool / Technology | Purpose |
+| Technology | Purpose |
 |---|---|
-| Python (CI: 3.13) | Backend and automated test development |
-| FastAPI | Web application framework |
-| Uvicorn | ASGI server |
-| pwdlib / Argon2 | Password hashing |
-| HTTPX | API testing |
-| SQLite | Application database |
-| HTML / CSS / JavaScript | Frontend development |
-| pytest | Automated behavioral and API tests |
-| Semgrep | Static application security testing |
-| Gitleaks | Secret scanning |
-| pip-audit | Python dependency vulnerability scanning |
-| GitHub Actions | CI/CD automation |
-| Git / GitHub | Version control and repository hosting |
-
-The final technology stack may be adjusted after implementation begins.
-
----
-
-## 7. How Automated Testing Works
-
-```text
-Developer changes application or test code
-                    |
-                    v
-           Push / Pull Request
-                    |
-                    v
-              GitHub Actions
-                    |
-          +---------+---------+
-          |                   |
-          v                   v
-    Behavioral tests    Security scanners
-       (pytest)        (e.g., Semgrep)
-          |                   |
-          +---------+---------+
-                    |
-                    v
-             Results and logs
-          PASS / FAIL / findings
-                    |
-                    v
-          Developer reviews results
-              and fixes issues
-                    |
-                    v
-          Next change -> rerun checks
-```
-
-The workflow will be configured to run on selected `push` and `pull_request` events.
-
-A failed test or scan can cause the corresponding GitHub Actions job to fail, depending on the configured exit conditions.
-
-A passing workflow means the configured checks passed. It does not guarantee that the entire application is secure.
-
----
-
-## 8. CI/CD Pipeline Design
-
-The planned CI/CD security pipeline will contain the following stages.
-
-| Stage | Description | Expected Output |
-|---|---|---|
-| 1. Checkout | Retrieve repository source code | Source code available |
-| 2. Environment Setup | Install Python and dependencies | Test environment ready |
-| 3. Behavioral Testing | Execute pytest test cases | Test results |
-| 4. Static Analysis | Run Semgrep | Code security findings |
-| 5. Secret Scanning | Run Gitleaks if included | Secret scanning results |
-| 6. Dependency Scanning | Run pip-audit if included | Dependency findings |
-| 7. Reporting | Collect logs and results | CI/CD execution report |
-
-### Workflow Triggers
-
-The current workflow is configured for pushes to `main` and `yasemin-development` and pull requests targeting `main`. The new SCA job has not yet been verified on GitHub.
-
-Manual execution may also be enabled using `workflow_dispatch`.
-
-### Planned A/B/C Performance Comparison
-
-- A: pytest
-- B: pytest + Semgrep
-- C: pytest + Semgrep + pip-audit
-
-Docker packaging and Render demo deployment remain planned. Deployment is intended to run only after required checks pass on main. No performance comparison results are available yet.
-
-### Reporting
-
-Test results will be available through GitHub Actions.
-
-Depending on the final configuration, reports may include:
-
-- Passed and failed tests
-- Scanner findings
-- Execution logs
-- Test execution duration
-- Downloadable report artifacts
-
----
-
-## 9. Experimental Methodology
-
-The project will use controlled experiments to evaluate automated security testing.
-
-### Phase 1: Application Preparation
-
-Prepare the e-commerce application and implement the functions needed for testing.
-
-### Phase 2: Security Test Design
-
-Define test cases with:
-
-- Test ID
-- Security objective
-- Preconditions
-- Input data
-- Test steps
-- Expected result
-- Pass/fail criteria
-
-### Phase 3: Automated Test Implementation
-
-Implement behavioral security tests using pytest.
-
-Configure security scanners and select relevant scanning rules.
-
-### Phase 4: Local Test Execution
-
-Execute tests locally to confirm that they run correctly and produce meaningful results.
-
-### Phase 5: CI/CD Integration
-
-Create a GitHub Actions workflow to execute the same tests automatically.
-
-### Phase 6: Controlled Vulnerability Experiments
-
-Prepare isolated test versions containing selected security weaknesses.
-
-Execute the automated tests and record the findings.
-
-### Phase 7: Vulnerability Correction
-
-Fix the selected vulnerabilities and execute the same tests again.
-
-### Phase 8: Evaluation
-
-Compare the test results before and after the fixes.
-
-All intentionally vulnerable examples will be used only in a controlled testing environment.
-
----
-
-## 10. Example Experiment: Price Manipulation
-
-The following example demonstrates the planned testing process.
-
-### Scenario
-
-A product has a trusted server-side price of $100.
-
-A modified checkout request attempts to submit a price of $1.
-
-### Expected Test Behavior
-
-| Version | Server Behavior | Expected Test Result |
-|---|---|---|
-| Vulnerable | Accepts client-provided price of $1 | FAIL |
-| Fixed | Calculates trusted price of $100 | PASS |
-
-### Experiment Steps
-
-1. Prepare the vulnerable application version.
-2. Run the automated price manipulation test.
-3. Confirm that the test detects the incorrect price.
-4. Record the failure.
-5. Fix the checkout price calculation.
-6. Run the same test again.
-7. Confirm that the fixed version passes.
-8. Compare the results.
-
-These are planned outcomes, not completed experimental results.
-
----
-
-## 11. Evaluation Metrics
-
-The following metrics will be considered.
-
-| Metric | Description |
-|---|---|
-| Number of Test Cases | Total planned and implemented tests |
-| Test Pass Rate | Percentage of tests that pass |
-| Detected Vulnerabilities | Number of confirmed issues detected |
-| Vulnerability Types | Categories of security issues |
-| Detection Effectiveness | Ability to detect selected known test weaknesses |
-| Execution Time | Duration of automated test execution |
-| False Positives | Findings that do not represent actual vulnerabilities |
-| Before/After Results | Changes after applying security fixes |
-| Pipeline Reliability | Consistency of CI/CD test execution |
-
-### Planned Results Table
-
-| Test ID | Vulnerable Version | Fixed Version | Execution Time |
-|---|---|---|---|
-| SEC-001 | Not tested | Not tested | TBD |
-| SEC-002 | Not tested | Not tested | TBD |
-| SEC-003 | Not tested | Not tested | TBD |
-| SEC-004 | Not tested | Not tested | TBD |
-| SEC-005 | Not tested | Not tested | TBD |
-| SEC-006 | 6 reported findings; exit 1 | 0 reported findings; exit 0 (2.33.0) | Not measured |
-| SEC-007 | Not tested | Not tested | TBD |
-
-Actual measurements will be added after implementation.
-
----
-
-## 12. Current Project Structure
+| HTML5, CSS3, JavaScript | Frontend |
+| Python 3.13 (CI), FastAPI, Uvicorn | Backend and API |
+| SQLite | Application and test databases |
+| pwdlib / Argon2id | Password hashing and verification |
+| FastAPI TestClient / pytest | Automated functional, API and security-related behavioral tests |
+| Semgrep | Static Application Security Testing (SAST) |
+| pip-audit | Software Composition Analysis (SCA) |
+| OWASP ZAP | Dynamic Application Security Testing (DAST) |
+| Docker | Isolated running application environment for DAST |
+| Git / GitHub | Version control and collaboration |
+| GitHub Actions | Automatic CI execution, logs and report artifacts |
+
+Product styling and the storefront design concept are documented in [DESIGN.md](DESIGN.md).
+
+## 4. Project Structure
+
+Selected files and directories relevant to the application and testing workflow:
 
 ```text
 Ya-Da/
-├── .github/workflows/ci.yml
-├── app/
-│   ├── __init__.py
+├── .github/
+│   └── workflows/
+│       ├── ci.yml
+│       └── performance.yaml
+├── app/                         # FastAPI application and backend logic
+│   ├── main.py
 │   ├── auth.py
 │   ├── db.py
-│   ├── main.py
 │   ├── schemas.py
 │   ├── security.py
-│   └── sessions.py
-├── tests/
+│   ├── sessions.py
+│   ├── products.py
+│   └── seed_products.py
+├── tests/                       # Automated pytest test suite
 │   ├── conftest.py
-│   ├── test_auth.py
-│   ├── test_db.py
-│   ├── test_health.py
-│   ├── test_security.py
-│   └── test_sessions.py
+│   └── test_auth.py
+├── .zap/                        # API scan specifications, hooks and rules
+├── experiments/                 # Controlled experiments
+├── reports/                     # Generated test and security reports
 ├── docs/
-│   ├── authentication-testing.md
-│   └── session-management-testing.md
-├── experiments/sca/             # SCA branch additions
-│   ├── requirements-vulnerable.txt
-│   ├── requirements-fixed.txt
-│   └── requirements-remediated.txt
-├── reports/                     # Generated, ignored by Git
 ├── assets/
-├── css/styles.css
-├── js/main.js
+├── css/
+├── js/
 ├── index.html
-├── DESIGN.md
+├── login.html
+├── products.html
+├── .semgrep.yml
+├── Dockerfile
 ├── requirements.txt
-├── requirements-security.txt    # SCA branch addition
+├── requirements-security.txt
+├── DESIGN.md
 └── README.md
 ```
 
-### Run locally
+The tree highlights selected files rather than listing every file in the repository.
 
-Install application and test dependencies in an activated virtual environment:
+- `app/` contains the application being tested.
+- `tests/` contains automated test cases and shared test fixtures.
+- `.github/workflows/ci.yml` defines automated functional and security checks.
+- `.github/workflows/performance.yaml` supports performance evaluation of pipeline configurations.
+- `requirements.txt` contains the application and test dependencies targeted by SCA.
+- `requirements-security.txt` contains the additional dependency-audit tooling.
+- `.semgrep.yml` defines the custom source-code scanning rule.
+- `.zap/` contains the configuration for the product and authenticated cart API scans.
+- `Dockerfile` defines the application image used in the isolated DAST environment.
+
+## 5. Run the Application and Tests Locally
+
+Use Python 3.13 to match the CI environment. From the repository root, create and activate a virtual environment.
+
+**Windows PowerShell**
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+**Linux / macOS**
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+Install dependencies and start the application:
 
 ```bash
 python -m pip install -r requirements.txt
-python -m uvicorn app.main:app --reload
+python -m pip check
+python -m uvicorn app.main:app --reload --port 8000
 ```
 
-API documentation is normally available at http://localhost:8000/docs.
-To preview the static storefront independently, open `index.html` or run `python -m http.server 8001` and visit http://localhost:8001.
+Open the local application at `http://127.0.0.1:8000/`. FastAPI's interactive API documentation is normally available at `http://127.0.0.1:8000/docs`.
+
+To populate the product database, run the project's seed module from a second terminal with the virtual environment active:
 
 ```bash
-python -m pip check
+python -m app.seed_products
+```
+
+Run the automated tests from the repository root:
+
+```bash
 python -m pytest -q
 ```
 
----
+To generate a local JUnit XML report, create the `reports/` directory first, then run:
 
-## 13. Development Roadmap
+```bash
+python -m pytest -q --junitxml=reports/pytest.xml
+```
 
-### Stage 1: Application Development
+## 6. Security Implementation and Automated Testing
 
-- [x] Prepare the application repository.
-- [ ] Implement or adapt product catalog functionality.
-- [ ] Implement shopping cart and checkout.
-- [x] Implement user authentication.
-- [ ] Implement coupons and order management.
+Security implementation refers to the controls built into the application. Security testing verifies selected controls or detects weaknesses using automated tests and scanning tools.
 
-### Stage 2: Security Testing
+| Implemented security control | Example verification |
+|---|---|
+| Argon2id password hashing | Stored password differs from plaintext and can be verified correctly |
+| Input validation | Invalid emails and passwords outside the permitted length are rejected |
+| Authentication | Incorrect login credentials are rejected |
+| Session management | Invalid, expired and revoked sessions are rejected |
+| Data isolation | Users can only access or modify their own cart data |
+| Parameterized SQL queries | Selected SQL injection inputs are rejected and insecure source patterns are checked |
+| Sensitive-data handling | Passwords and hashes are not exposed in the tested API responses |
 
-- [x] Define security test cases.
-- [x] Implement automated pytest tests.
-- [ ] Configure Semgrep.
-- [x] Verify test behavior locally.
+### 6.1 pytest: Functional and API Testing
 
-### Stage 3: CI/CD Integration
+The test suite uses pytest and FastAPI's `TestClient` to send API requests directly to the application without opening a browser or starting a separate HTTP server for those tests. Shared fixtures use an isolated temporary SQLite database, keeping test data separate from the main database.
 
-- [x] Create the GitHub Actions workflow.
-- [x] Configure automatic execution.
-- [ ] Verify successful and failed pipeline runs.
-- [ ] Add additional scanners if feasible.
+The tests apply several software testing concepts:
 
-### Stage 4: Experiments and Evaluation
+- Arrange–Act–Assert (AAA)
+- Positive and negative testing
+- Equivalence partitioning
+- Boundary value analysis
+- HTTP status code and response assertions
+- Authentication, session, and security-related behavioral testing
 
-- [ ] Prepare controlled vulnerable test versions.
-- [ ] Run automated security tests.
-- [ ] Record findings and execution times.
-- [ ] Fix selected vulnerabilities.
-- [ ] Repeat the tests.
-- [ ] Compare results and prepare the final report.
+For example, an incorrect-password login test first registers a valid user, then attempts login with the wrong password and verifies HTTP `401 Unauthorized` and the expected generic login error.
 
----
+The final suite contains **123 tests**:
 
-## 14. Expected Outcomes
+| Test category | Number of tests |
+|---|---:|
+| Shopping cart | 39 |
+| Product API | 23 |
+| Registration and login | 22 |
+| Sessions | 22 |
+| Other tests | 17 |
+| **Total** | **123** |
 
-The project is expected to deliver:
+The documented local run completed with 123 passed tests in 15.46 s. The documented GitHub Actions run completed with 123 passed tests in 15.35 s; the full `tests` job took 31 s. These are individual execution examples, not the medians from the separate performance experiment.
 
-1. A functional e-commerce application used as a system under test.
-2. A documented collection of security test cases.
-3. Automated security test scripts.
-4. A GitHub Actions security testing pipeline.
-5. Security scanning reports and test execution logs.
-6. Controlled experiments involving vulnerable and fixed application versions.
-7. An evaluation of automated security testing results.
+Passing tests confirm the expected behavior of covered test cases; they do not guarantee that the application is free of security vulnerabilities.
 
-The project will demonstrate how security testing can be integrated into a software development workflow to provide continuous feedback after code changes.
+### 6.2 SAST: Semgrep
 
----
+Semgrep scans source code without running the application. The project's custom rule detects selected insecure SQL queries constructed with formatted strings.
 
-## 15. Project Limitations
+The CI `sast` job installs Semgrep, scans `app/` using `.semgrep.yml`, and saves the results to `reports/semgrep.json`. The configured `--error` and `--strict` options allow findings or scan failures to fail the check.
 
-- The application is intended for educational and experimental purposes.
-- Real payment processing is outside the project scope.
-- Security testing will focus on selected vulnerabilities.
-- Static analysis cannot detect every type of security issue.
-- Automated tests can only verify the behaviors and conditions they cover.
-- A successful pipeline does not guarantee complete application security.
-- Experimental vulnerabilities will be limited to isolated, controlled test environments.
+To run the equivalent source-code scan locally, ensure the `reports/` directory exists:
 
----
+```bash
+python -m pip install semgrep==1.190.0
+semgrep scan --config .semgrep.yml --error --strict --metrics=off --disable-version-check --json-output=reports/semgrep.json app/
+```
 
-## 16. Project Status
+In a controlled experiment, two insecure SQL examples were introduced in a separate test branch. Semgrep reported two blocking findings even though the pytest suite passed. After replacing the insecure query construction with parameterized queries, the same scan returned zero findings.
 
-**Current Status: Implementation and local verification**
+### 6.3 SCA: pip-audit
 
-The static storefront, authentication and session-management components, SQLite database, and automated tests are present. SCA configuration and controlled dependency experiments are complete locally on `sca-integration`. GitHub execution and artifact download remain pending. Other planned features and scanners are not claimed as completed.
+Software Composition Analysis checks known vulnerabilities in third-party dependencies. The project's SCA target is `requirements.txt`, while the audit tool is installed from `requirements-security.txt`.
 
-Completed features, confirmed test results, and experimental measurements will be documented as implementation progresses.
+The documented version of pip-audit is 2.10.1.
 
----
-
-## 17. Academic Information
-
-**Course:** Software Test Engineering
-
-**Project Title:** Integration and Performance Analysis of Automated Security Testing in CI/CD Pipelines: A Mini E-Commerce Application
-
-**Turkish Title:** CI/CD Sürecinde Otomatik Güvenlik Testleri
-
-**Application Name:** ya da
-
-**Project Focus:** Automated Security Testing, CI/CD Integration, and Security Test Evaluation
-
----
-
-## 18. Software Composition Analysis (SCA)
-
-### Installation and scope
-
-`pip-audit==2.10.1` is pinned in `requirements-security.txt`. The scanned `requirements.txt` includes application and test packages. Security tooling and experimental dependencies are maintained separately.
+Install the audit tool and ensure that the `reports/` directory exists:
 
 ```bash
 python -m pip install -r requirements-security.txt
-```
-
-Create the report directory (`New-Item -ItemType Directory -Force -Path reports` in PowerShell or `mkdir -p reports` on Linux), then run:
-
-```bash
 python -m pip_audit -r requirements.txt --strict --format json --output reports/pip-audit.json
 ```
 
-### CI and report access
+The application dependency audit reported **31 packages and zero findings** at the time of the scan.
 
-The separate `sca` job uses Python 3.13 and preserves the existing `tests` job. The scan runs on the configured workflow events. The upload step uses `if: always()` and `if-no-files-found: error` to attempt to preserve available JSON reports without suppressing scan failures.
+A separate controlled experiment used different versions of the `requests` package. This deliberately vulnerable dependency was not part of the application's normal dependency list.
 
-After a GitHub run, open Actions, select the workflow run, and download `pip-audit-report` from Artifacts. It contains `pip-audit.json`. Actual CI execution and artifact download are pending verification.
+| requests version | Reported records | Distinct advisory IDs | Result |
+|---|---:|---:|---|
+| 2.31.0 | 6 | 3 | Failed |
+| 2.32.4 | 2 | 1 | Failed — partial remediation |
+| 2.33.0 | 0 | 0 | Passed |
 
-### Failure conditions
+The reported record count and the number of distinct advisory IDs are different because the scan may contain repeated records. Updating to an intermediate version did not resolve every issue, so the dependency was updated and scanned again.
 
-- Exit code 0: no known vulnerabilities detected in the completed scan.
-- Exit code 1 with vulnerability findings: security check failed.
-- Dependency resolution, collection or network errors: tool failures, not clean security results. Review logs separately from vulnerability findings. Strict mode prevents silently skipping collection failures. A report may be unavailable if the tool fails before writing it.
+A controlled pull request (`#6`) also demonstrated that the SCA job could fail while the pytest job passed. The vulnerable example was not merged into the main application.
 
-The workflow does not use `continue-on-error`, `|| true`, or automatic `--fix`. Dependency changes must be made through reviewable commits.
+A successful pip-audit result means no known vulnerabilities were found in the audited dependencies using the available advisory data. It does not guarantee complete security. Manual validation of every SCA record was not performed.
 
-### SEC-006: Controlled dependency verification
+### 6.4 DAST: OWASP ZAP
 
-The following local experiments used separate requirement files under `experiments/sca/`, not the application's dependency list. For each file, run the same strict audit command, replacing the input and output paths with the corresponding experiment file and report name.
+Dynamic Application Security Testing examines the HTTP behavior of a running application. In CI, Docker is used to build and start an isolated application instance and ZAP scans selected API endpoints.
 
-| Input file | requests version | Reported findings | Exit code | Report file (under reports/) |
-|---|---|---:|---:|---|
-| requirements-vulnerable.txt | 2.31.0 | 6 | 1 | pip-audit-vulnerable.json |
-| requirements-fixed.txt | 2.32.4 | 2 | 1 | pip-audit-fixed.json |
-| requirements-remediated.txt | 2.33.0 | 0 | 0 | pip-audit-remediated.json |
+The configured DAST process:
 
-CVE-2024-35195 (PYSEC-2026-1873) was detected in 2.31.0 and absent in 2.32.4. The latter still returned two records with the same advisory ID, PYSEC-2026-2275 (CVE-2026-25645), so these are reported findings rather than necessarily distinct vulnerabilities. Version 2.33.0 returned no known vulnerabilities. The vulnerable example correctly failed; the selected remediation was verified; the final scan passed.
+1. Build the application image (`ya-da:test`).
+2. Start the container on an isolated internal Docker network.
+3. Wait for the application's health endpoint to respond.
+4. Seed test product data.
+5. Run the product API scan using the OpenAPI definition and hook.
+6. Create a temporary authenticated session and run the cart API scan.
+7. Save HTML and JSON reports, then clean up the test environment.
 
-### Confirmed local results (December 2026)
+The product scan does not require authentication. The cart scan uses a temporary bearer token that is masked in the CI logs.
 
-| Check | Result |
+ZAP reported a missing `X-Content-Type-Options` response header during the initial scan. The finding was confirmed through HTTP response inspection, the header was added, and the warning was no longer reported in the repeated scan. An additional content-type alert for the homepage was treated as scope-related because the homepage intentionally returns HTML rather than an API response.
+
+## 7. GitHub Actions: Automated CI Workflow
+
+The workflow in `.github/workflows/ci.yml` uses GitHub-hosted Ubuntu runners. Its steps check out the repository, prepare the required environment, run checks and upload reports.
+
+### 7.1 Workflow Triggers
+
+| Trigger | Configuration |
 |---|---|
-| pip-audit version | 2.10.1 |
-| Strict application dependency scan | 31 dependencies, 0 findings, exit 0 |
-| JSON report | Generated and parsed successfully |
-| pip check | No broken requirements found |
-| pytest | 53 passed, 0 failed, 1 Starlette deprecation warning, 5.98 s |
+| `push` | `yasemin-development`, `dalya-development`, `main` |
+| `pull_request` | Pull requests targeting `main` |
+| `workflow_call` | Reusable workflow invoked with a pipeline configuration for performance evaluation |
 
-Local evidence includes the initial scan, strict JSON scan, vulnerable scan, partial remediation and full remediation screenshots. CI evidence and artifact download are pending. Tool-error behavior has not been experimentally tested. A clean audit does not guarantee complete security; findings depend on the advisory data available at scan time.
+A normal push or pull request on the configured branches runs all four checks. The reusable workflow allows configurations A–D to be selected. Independent jobs can run in parallel.
+
+### 7.2 Jobs and Reports
+
+| Job | Main check | Report artifact |
+|---|---|---|
+| `tests` | pytest functional/API tests | `pytest-report` — `reports/pytest.xml` |
+| `sast` | Semgrep source-code scan | `semgrep-report` — `reports/semgrep.json` |
+| `sca` | pip-audit dependency scan | `pip-audit-report` — `reports/pip-audit.json` |
+| `dast` | OWASP ZAP product and authenticated cart scans | `zap-report` — HTML and JSON reports in `reports/dast/` |
+
+The relevant upload steps use `if: always()` to attempt to retain generated reports even when a check fails. If a report was not created, the upload can fail as configured.
+
+To inspect results, open the repository's **Actions** tab, choose a workflow run, select a job to view its logs, and use the run summary to access available artifacts.
+
+### 7.3 Demonstrating Automatic Checks
+
+The project demonstrations show that the checks execute automatically following a configured GitHub event.
+
+- **Successful execution:** 123 pytest tests pass and the report is uploaded.
+- **Functional failure and recovery:** a controlled change to the registration response status code (201 to 200) caused the relevant tests to fail. Restoring the expected status code made the checks pass again.
+- **SCA failure:** the controlled vulnerable-dependency pull request failed the dependency scan while pytest passed.
+- **SAST failure:** the controlled insecure-SQL pull request failed the Semgrep scan while pytest passed.
+
+Experimental weaknesses are kept separate from the main application branch. A failed check provides feedback for correction; it does not by itself prove that a repository enforces merge blocking or production deployment gates.
+
+## 8. Experimental Design and Results
+
+The evaluation separates controlled security detection experiments from execution-time measurements.
+
+### 8.1 Security Detection Results
+
+| Approach | Initial finding | After correction |
+|---|---|---|
+| SAST | 2 blocking insecure SQL findings in controlled code | 0 findings from the same rule |
+| SCA | 6 reported records (3 distinct advisory IDs) in a controlled dependency experiment | 0 findings after remediation |
+| DAST | 1 missing security header in the running application | The header warning was resolved |
+
+These results show that the three security testing techniques provide complementary information beyond the functional pytest suite. Selected alerts were manually examined; the study does not establish an overall detection rate or fully measured false-positive rate.
+
+### 8.2 CI Configuration Comparison
+
+| Configuration | Included tools |
+|---|---|
+| A — Baseline | pytest |
+| B | pytest + SAST (Semgrep) |
+| C | pytest + SAST + SCA (pip-audit) |
+| D | pytest + SAST + SCA + DAST (OWASP ZAP) |
+
+All performance runs used the same application commit (`345ea4c`). One pilot run per configuration was excluded before five measured runs per configuration, for a total of 20 measured runs. Configuration order was varied between rounds.
+
+The measurements use total workflow execution time, not the sum of individual job durations, because independent CI jobs can run in parallel.
+
+| Round | Execution order | A (s) | B (s) | C (s) | D (s) |
+|---|---|---:|---:|---:|---:|
+| 1 | A B C D | 46 | 45 | 47 | 121 |
+| 2 | B C D A | 42 | 41 | 45 | 125 |
+| 3 | C D A B* | 44 | 54 | 46 | 103 |
+| 4 | D A B C* | 45 | 41 | 47 | 130 |
+| 5 | A C B D | 46 | 45 | 51 | 120 |
+
+\* The execution order for rounds 3 and 4 was reconstructed from run IDs.
+
+### 8.3 Performance Results
+
+| Configuration | Minimum (s) | Maximum (s) | Median (s) | Overhead vs. A |
+|---|---:|---:|---:|---:|
+| A | 42 | 46 | 45 | 0% |
+| B | 41 | 54 | 45 | 0% |
+| C | 45 | 51 | 47 | 4.4% |
+| D | 103 | 130 | 121 | 168.9% |
+
+Performance overhead is calculated as:
+
+```text
+Overhead (%) = (Median configuration time - Median baseline time)
+               / Median baseline time × 100
+```
+
+The median increased from 45 seconds for the baseline to 121 seconds with all security tools enabled. The largest additional measured duration occurred when DAST was included, which involves Docker setup, application startup, test-data preparation and active scanning.
+
+The identical median times for A and B do not mean SAST requires no execution time. This result reflects the measured overall workflow duration and the effects of parallel CI jobs and runner variation.
+
+## 9. Conclusions and Limitations
+
+The experiments demonstrate that automated security testing can identify selected issues that the existing functional tests do not catch. The findings support the benefits of combining functional tests with SAST, SCA and DAST, while showing a measurable trade-off in pipeline execution time.
+
+The results should be interpreted within the following limitations:
+
+- One small educational e-commerce application was studied.
+- Only one custom Semgrep rule and selected DAST API endpoints were evaluated.
+- SCA findings depend on known vulnerabilities available in advisory databases at scan time.
+- Selected findings were manually reviewed; a complete validation of every reported advisory was not conducted.
+- Five measurements per configuration provide an initial comparison, but runner and network conditions can vary.
+- No comprehensive benchmark of known vulnerabilities was used to calculate overall detection accuracy.
+- A passing CI run does not guarantee complete application security.
+- Automated production deployment was outside the scope of the completed experiment.
+
+Possible future work includes expanding the SAST rules and DAST scan scope, testing larger applications, increasing the number of performance repetitions, and integrating automated deployment after required checks pass.
+
+## 10. Academic Information
+
+**Project:** Integration and Performance Analysis of Automated Security Testing in CI/CD Pipelines Using the Ya-Da Mini E-Commerce Application
+
+**Turkish topic:** CI/CD Sürecinde Otomatik Güvenlik Testleri
+
+**Course:** Software Test Engineering — Marmara University
+
+**Team:** Yasemin Koçbıyık and Dalya J. M. Lubbad
+
+This repository documents the application, automated testing workflow and experimental evaluation developed for the course project.
